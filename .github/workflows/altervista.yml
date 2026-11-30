@@ -9,7 +9,7 @@ on:
     inputs:
       operation:
         type: choice
-        options: [check, deploy, import]
+        options: [check, deploy, deploy-full, import]
         default: check
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.OPERATION == 'deploy' && github.sha || 'main' }}
+          ref: ${{ (env.OPERATION == 'deploy' || env.OPERATION == 'deploy-full') && github.sha || 'main' }}
           fetch-depth: 0
       - name: Sincronizza via FTPS
         run: python3 .github/altervista.py "$OPERATION"

@@ -78,18 +78,20 @@ def read_content(ftp, name):
     return data, parse_content(name, data)
 
 
-def changed_content(contents):
+def changed_content(contents, full=False):
     base = os.environ.get("DEPLOY_BASE") or "HEAD^"
-    names = subprocess.check_output(
+    names = CONTENT_FILES if full else subprocess.check_output(
         ["git", "diff", "--name-only", base, "HEAD", "--", *CONTENT_FILES], text=True
     ).splitlines()
     updates = {}
     for name in names:
-        previous = parse_content(name, subprocess.check_output(["git", "show", f"{base}:{name}"]))
         desired = parse_content(name, Path(name).read_bytes())
         _, online = contents[name]
         if online == desired:
             continue
+        previous = online if full else parse_content(
+            name, subprocess.check_output(["git", "show", f"{base}:{name}"])
+        )
         if online != previous:
             raise ValueError(f"{name} è cambiato su Altervista. Integra gli aggiornamenti online prima di riprovare.")
         updates[name] = (previous, desired)
@@ -98,7 +100,7 @@ def changed_content(contents):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("operation", choices=("check", "deploy", "import"))
+    parser.add_argument("operation", choices=("check", "deploy", "deploy-full", "import"))
     operation = parser.parse_args().operation
     for variable in ("ALTERVISTA_HOST", "ALTERVISTA_PATH", "ALTERVISTA_USER", "ALTERVISTA_PASSWORD"):
         if not os.environ.get(variable):
@@ -112,8 +114,8 @@ def main():
         ftp.site_root = ftp.pwd()
         contents = {name: read_content(ftp, name) for name in CONTENT_FILES}
 
-        if operation == "deploy":
-            deploy(ftp, changed_content(contents))
+        if operation in ("deploy", "deploy-full"):
+            deploy(ftp, changed_content(contents, full=operation == "deploy-full"))
         elif operation == "import":
             for name, (data, remote_entries) in contents.items():
                 path = Path(name)

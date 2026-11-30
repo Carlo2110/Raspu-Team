@@ -4,6 +4,8 @@ Il workflow **Sincronizza Altervista** pubblica da `main` i file del sito elenca
 
 Un push pubblica i JSON modificati nel push. Un deploy avviato a mano considera i JSON modificati nell'ultimo commit. Se un JSON è cambiato anche su Altervista, integra le modifiche online prima di ripubblicarlo. I dati di prova salvati in locale vanno lasciati fuori dai commit destinati al sito.
 
+Per allineare tutti i file del sito alla versione di GitHub, avvia manualmente **deploy-full**. Questa operazione usa `main` anche per i due JSON e sostituisce le eventuali differenze già presenti su Altervista. Prima di avviarla, verifica di voler pubblicare i comunicati e i risultati presenti su GitHub. Se un JSON cambia durante il deploy, la relativa sostituzione viene bloccata.
+
 L'import legge soltanto `comunicati.json` e `partite.json` e crea un commit su `main` quando cambia il contenuto. Un pull porta gli aggiornamenti in locale. Il deploy lascia sul server `connessione.php` e `.htaccess` e non pubblica gli strumenti locali, i file GitHub o i generatori di password.
 
 ## Prima attivazione
