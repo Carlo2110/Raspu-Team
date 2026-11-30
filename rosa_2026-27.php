@@ -9,7 +9,6 @@
   <link rel="icon" type="image/png" href="img/stemma.png">
   <link rel="apple-touch-icon" href="img/stemma.png">
   
-  <link rel="stylesheet" href="style.credits.css">
   <link rel="stylesheet" href="style.css">
 
 <!-- TAG OPEN GRAPH PER ANTEPRIMA WHATSAPP -->

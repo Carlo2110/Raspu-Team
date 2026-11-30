@@ -1,5 +1,8 @@
 <?php
 require_once __DIR__ . '/sicurezza.php';
+require_once __DIR__ . '/formato_comunicato.php';
+require_once __DIR__ . '/dati_pagina.php';
+require_once __DIR__ . '/immagini_comunicato.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -15,26 +18,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verificaCsrf();
     $titolo = trim($_POST['titolo'] ?? '');
     $estratto = trim($_POST['estratto'] ?? '');
-    $testoInput = trim($_POST['testo'] ?? '');
+    $testoInput = normalizzaRigheComunicato($_POST['testo'] ?? '');
 
-    if (!empty($titolo) && !empty($estratto) && !empty($testoInput)) {
-        
-        // Divide il testo riga per riga e racchiude ogni riga in un tag <p><strong>...</strong></p> con i <br> ordinati
-        $righe = explode("\n", str_replace(["\r\n", "\r"], "\n", $testoInput));
-        $testoFormattato = "";
-        
-        foreach ($righe as $index => $riga) {
-            $rigaPulita = trim($riga);
-            if (!empty($rigaPulita)) {
-                $testoFormattato .= "<p><strong>" . htmlspecialchars($rigaPulita, ENT_QUOTES, 'UTF-8') . "</strong></p>\n      <br>\n      ";
-            } else {
-                $testoFormattato .= "<br>\n      ";
-            }
-        }
-        
-        // Aggiunge la firma istituzionale in fondo
-        $testoFormattato .= "<p><i>Il presidente</i></p><p><i>Carlo Maria Piccolo</i></p>";
-
+    if (!empty($titolo) && !empty($estratto) && trim($testoInput) !== '') {
         $giorniMese = [
             1 => 'Gennaio', 2 => 'Febbraio', 3 => 'Marzo', 4 => 'Aprile', 
             5 => 'Maggio', 6 => 'Giugno', 7 => 'Luglio', 8 => 'Agosto', 
@@ -42,12 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ];
         $dataOggi = date('j') . ' ' . $giorniMese[(int)date('n')] . ' ' . date('Y') . ' • ' . date('H:i');
 
-        $jsonPath = 'comunicati.json';
-        
-        if (file_exists($jsonPath)) {
-            $jsonContent = file_get_contents($jsonPath);
-            $comunicati = json_decode($jsonContent, true) ?? [];
-
+        aggiornaArchivioComunicati(static function (array &$comunicati, array &$caricate) use ($titolo, $estratto, $testoInput, $dataOggi): void {
             // Calcola il nuovo ID massimo
             $maxId = 0;
             foreach ($comunicati as $c) {
@@ -62,16 +43,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 "id" => $nuovoId,
                 "titolo" => $titolo,
                 "estratto" => $estratto,
-                "testo" => $testoFormattato,
-                "data" => $dataOggi
+                "testo" => formattaTestoComunicato($testoInput),
+                "testo_originale" => $testoInput,
+                "data" => $dataOggi,
             ];
+            $immagini = caricaImmaginiComunicato([], $caricate);
+            if ($immagini) {
+                $nuovoElemento['immagini'] = $immagini;
+            }
 
             // Inserisce il nuovo comunicato in cima alla lista
             array_unshift($comunicati, $nuovoElemento);
 
-            // Salva nel file JSON
-            file_put_contents($jsonPath, json_encode($comunicati, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-        }
+        });
+        header('Location: ' . urlDopoAggiornamento('comunicazioni.php'), true, 303);
+        exit;
     }
 }
 

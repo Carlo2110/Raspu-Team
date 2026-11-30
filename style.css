@@ -326,12 +326,6 @@ nav a:hover, nav a.active {
   font-weight: 900;
 }
 
-.card-sidebar.match-widget .card-body p:last-of-type,
-.testo-ultimo-turno {
-  color: #edf2f7 !important;
-  font-weight: 800 !important;
-}
-
 .match-teams {
   display: flex;
   flex-direction: column;
@@ -601,19 +595,6 @@ article #comunicato-data {
   font-style: italic !important;
   font-weight: 900 !important;
   color: #1a1a1a !important;
-}
-
-/* Firma specifica per il form Nuovo Comunicato */
-.firma-box .firma-titolo {
-  font-weight: 900 !important;
-  font-style: normal !important;
-  color: var(--amaranto) !important;
-}
-
-.firma-box .firma-nome {
-  font-weight: normal !important;
-  font-style: italic !important;
-  color: #333 !important;
 }
 
 /* =================================================================

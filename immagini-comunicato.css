@@ -1,0 +1,122 @@
+[hidden].copertina-comunicato,
+[hidden].galleria-comunicato {
+  display: none;
+}
+
+.copertina-comunicato {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--amaranto);
+  border-radius: 6px;
+}
+
+.copertina-comunicato--home,
+.scheda-comunicato-con-foto img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 175px;
+}
+
+.copertina-comunicato--home { margin: 0 auto 10px; }
+
+.copertina-comunicato--dettaglio {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(480px, 55vh);
+  object-fit: contain;
+  margin: 0 auto 15px;
+}
+
+.scheda-comunicato-con-foto {
+  display: grid;
+  grid-template-columns: fit-content(33.333%) minmax(0, 1fr);
+  align-items: start;
+  gap: 15px;
+}
+
+.scheda-comunicato-con-foto > a {
+  min-width: 0;
+  align-self: center;
+}
+
+.galleria-comunicato {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.galleria-comunicato-foto {
+  display: flex;
+  justify-content: safe center;
+  gap: 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+
+.galleria-comunicato-foto img {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  height: clamp(140px, 30vw, 260px);
+  max-width: 100%;
+  object-fit: contain;
+  scroll-snap-align: start;
+}
+
+.galleria-comunicato button,
+.immagini-editor-azioni button {
+  border: 1px solid var(--amaranto);
+  border-radius: 4px;
+  color: var(--amaranto);
+  background: var(--bg-pergamena);
+  padding: 5px 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.galleria-comunicato button:disabled,
+.immagini-editor-azioni button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.immagini-editor small { display: block; margin-top: 6px; }
+.immagini-editor-lista {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.immagini-editor-lista li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.immagini-editor-lista img {
+  width: 66px;
+  height: 44px;
+  object-fit: contain;
+  background-color: var(--bg-pergamena);
+  border: 1px solid var(--amaranto);
+  border-radius: 4px;
+}
+
+.immagini-editor-azioni { display: flex; flex-wrap: wrap; gap: 5px; }
+.immagini-errore { margin-top: 5px; }
+
+@media (max-width: 600px) {
+  .scheda-comunicato-con-foto { grid-template-columns: minmax(0, 1fr); }
+  .scheda-comunicato-con-foto img { margin-inline: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galleria-comunicato-foto { scroll-behavior: auto; }
+}

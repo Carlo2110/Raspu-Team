@@ -44,6 +44,7 @@ $is_transition_page = ($current_page == 'logout.php') || ($current_page == 'admi
   <ul>
     <li><a href="index.php" class="<?php echo ($current_page == 'index.php') ? 'active' : ''; ?>">Home</a></li>
     <li><a href="rosa.php" class="<?php echo ($current_page == 'rosa.php' || strpos($current_page, 'rosa') !== false) ? 'active' : ''; ?>">La squadra</a></li>
+    <li><a href="calendario.php" class="<?php echo in_array($current_page, ['calendario.php', 'classifica.php', 'admin_campionato.php'], true) ? 'active' : ''; ?>">Campionato</a></li>
     <li><a href="comunicazioni.php" class="<?php echo ($current_page == 'comunicazioni.php' || strpos($current_page, 'comunicato') !== false) ? 'active' : ''; ?>">Comunicazioni</a></li>
     <li><a href="palmares.php" class="<?php echo ($current_page == 'palmares.php') ? 'active' : ''; ?>">Palmarès</a></li>
   </ul>

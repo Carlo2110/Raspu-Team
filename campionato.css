@@ -1,0 +1,163 @@
+.campionato .campionato-intestazione,
+.campionato .campionato-controlli,
+.campionato .campionato-viste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.campionato .campionato-intestazione {
+  justify-content: space-between;
+  border-bottom: 2px solid var(--oro);
+  padding-bottom: 10px;
+}
+
+.campionato .campionato-intestazione h2 {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  text-transform: uppercase;
+}
+
+.campionato .campionato-viste { margin: 15px 0; }
+.campionato .campionato-amministra { margin-left: auto; }
+.campionato .campionato-filtri { margin-bottom: 12px; }
+.campionato .campionato-controlli label { font-weight: bold; }
+
+.campionato .campionato-stato {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.campionato .campionato-controlli select,
+.campionato .campionato-pulsante {
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--amaranto);
+  border-radius: 4px;
+  background-color: var(--bg-card);
+  color: var(--amaranto);
+  font: inherit;
+}
+
+.campionato .campionato-pulsante {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.campionato .campionato-pulsante:hover,
+.campionato .campionato-pulsante[aria-current="page"] {
+  background-color: var(--amaranto);
+  color: var(--oro);
+}
+
+.campionato .campionato-freccia {
+  min-width: 36px;
+  justify-content: center;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.campionato .campionato-partite {
+  display: grid;
+  list-style: none;
+  gap: 8px;
+}
+
+.campionato .campionato-partite li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.campionato .campionato-partite .campionato-raspu-casa {
+  border-left: 5px solid var(--oro);
+  padding-left: 9px;
+}
+
+.campionato .campionato-partite .campionato-raspu-trasferta {
+  border-right: 5px solid var(--oro);
+  padding-right: 9px;
+}
+
+.campionato .campionato-squadra { overflow-wrap: anywhere; }
+.campionato .campionato-trasferta { text-align: right; }
+
+.campionato .campionato-punteggio {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.campionato .campionato-punteggio small { font-weight: normal; }
+
+.campionato .campionato-esito {
+  color: var(--amaranto);
+  font-size: 1.125rem;
+}
+
+.campionato .campionato-tabella {
+  overflow-x: auto;
+  border: 1px solid var(--amaranto);
+  border-radius: 6px;
+}
+
+.campionato .campionato-aggiornamento {
+  margin-bottom: 8px;
+}
+
+.campionato table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--bg-card);
+  font-variant-numeric: tabular-nums;
+}
+
+.campionato th,
+.campionato td {
+  padding: 8px 7px;
+  text-align: center;
+}
+
+.campionato thead {
+  background-color: var(--amaranto);
+  color: var(--oro);
+}
+
+.campionato thead th { white-space: nowrap; }
+.campionato tbody tr + tr > * { border-top: 1px solid #c8b996; }
+.campionato tbody th,
+.campionato thead th:nth-child(2) { text-align: left; }
+.campionato tbody td { font-weight: normal; }
+.campionato tbody td:first-child { border-left: 4px solid transparent; }
+.campionato tbody .campionato-raspu td:first-child { border-left-color: var(--oro); }
+.campionato .campionato-raspu th,
+.campionato .campionato-punti {
+  color: var(--amaranto);
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .campionato .campionato-controlli select,
+  .campionato .campionato-pulsante { min-height: 44px; }
+  .campionato th,
+  .campionato td { padding-inline: 5px; }
+}
+html.calendario-senza-ricarica {
+  overflow-anchor: none;
+}

@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/sicurezza.php';
+require_once __DIR__ . '/immagini_comunicato.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -19,22 +20,11 @@ verificaCsrf();
 $idDaEliminare = $_POST['id'] ?? null;
 
 if (is_string($idDaEliminare)) {
-    $jsonPath = 'comunicati.json';
-    
-    if (file_exists($jsonPath)) {
-        $jsonContent = file_get_contents($jsonPath);
-        $comunicati = json_decode($jsonContent, true);
-        
-        if (is_array($comunicati)) {
-            // Filtriamo l'array escludendo il comunicato con l'id da eliminare
-            $comunicatiAggiornati = array_values(array_filter($comunicati, function($c) use ($idDaEliminare) {
-                return $c['id'] !== $idDaEliminare;
-            }));
-            
-            // Salviamo il file JSON aggiornato (mantenendo una formattazione pulita)
-            file_put_contents($jsonPath, json_encode($comunicatiAggiornati, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-        }
-    }
+    aggiornaArchivioComunicati(static function (array &$comunicati) use ($idDaEliminare): void {
+        $comunicati = array_values(array_filter($comunicati, static function ($c) use ($idDaEliminare) {
+            return $c['id'] !== $idDaEliminare;
+        }));
+    });
 }
 
 // Torna alla lista delle comunicazioni

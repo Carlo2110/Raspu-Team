@@ -1,24 +1,15 @@
 /**
- * 1. ARCHIVIO COMUNICATI E PARTITE (Caricati da file JSON esterni)
+ * ARCHIVIO COMUNICATI
  */
 let comunicati = [];
-let calendarioRaspu = [];
 
-async function caricaDatiDaJson() {
+function caricaDatiPagina() {
+  const sorgente = document.getElementById("dati-pagina");
+  if (!sorgente) return;
+
   try {
-    // Carichiamo in parallelo o sequenza i dati
-    const [resComunicati, resPartite] = await Promise.all([
-      fetch('comunicati.json', { cache: 'no-store' }),
-      fetch('partite.json', { cache: 'no-store' })
-    ]);
-
-    if (!resComunicati.ok || !resPartite.ok) throw new Error('Errore nel caricamento dei file JSON');
-    
-    comunicati = await resComunicati.json();
-    calendarioRaspu = await resPartite.json();
-
-    // Avviamo le funzioni dipendenti
-    aggiornaWidgetMatch();
+    const dati = JSON.parse(sorgente.textContent);
+    comunicati = dati.comunicati ?? [];
     caricaUltimoComunicatoHome();
     caricaListaComunicati();
     caricaSingoloComunicato();
@@ -27,54 +18,11 @@ async function caricaDatiDaJson() {
   }
 }
 
-/**
- * 2. LOGICA WIDGET MATCH (Basata sullo stato gestito manualmente)
- */
-function aggiornaWidgetMatch() {
-  if (calendarioRaspu.length === 0) return;
-
-  // Cerchiamo la giornata attiva
-  let indexCorrente = calendarioRaspu.findIndex(m => m.stato === "attiva");
-  
-  // Fallback di sicurezza se non trova "attiva", prende l'ultima o la prima
-  if (indexCorrente === -1) indexCorrente = 0;
-
-  const matchCorrente = calendarioRaspu[indexCorrente];
-  
-  // Cerchiamo l'ultimo match concluso o rimandato immediatamente precedente a questo
-  let matchPrecedente = null;
-  for (let i = indexCorrente - 1; i >= 0; i--) {
-    if (calendarioRaspu[i].stato === "conclusa" || calendarioRaspu[i].stato === "rimandata") {
-      matchPrecedente = calendarioRaspu[i];
-      break;
-    }
-  }
-
-  const elemTitolo = document.getElementById("giornata-titolo");
-  const elemCasa = document.querySelector(".team-home");
-  const elemFuori = document.querySelector(".team-away");
-  const elemData = document.getElementById("match-data");
-
-  if (elemTitolo) elemTitolo.textContent = matchCorrente.giornata;
-  if (elemCasa) elemCasa.textContent = matchCorrente.casa.toUpperCase();
-  if (elemFuori) elemFuori.textContent = matchCorrente.fuori.toUpperCase();
-
-  if (elemData) {
-    if (matchPrecedente) {
-      if (matchPrecedente.stato === "rimandata") {
-        // Se la partita precedente risulta rimandata
-        elemData.textContent = `Ultimo turno: ${matchPrecedente.casa} - ${matchPrecedente.fuori} non calcolata`;
-      } else if (matchPrecedente.risultato && matchPrecedente.risultato !== "-") {
-        // Caso normale con l'ultimo risultato concluso
-        elemData.textContent = `Ultimo turno: ${matchPrecedente.casa} ${matchPrecedente.risultato} ${matchPrecedente.fuori}`;
-      } else {
-        elemData.textContent = `Ultimo turno: ${matchPrecedente.casa} - ${matchPrecedente.fuori}`;
-      }
-    } else {
-      const eInCasa = matchCorrente.casa.toUpperCase() === "RASPU TEAM";
-      elemData.textContent = eInCasa ? "Partita in Casa" : "Partita in Trasferta";
-    }
-  }
+function nomiImmaginiComunicato(articolo) {
+  const nomi = articolo.immagini;
+  return typeof mostraImmagineComunicato === "function" && Array.isArray(nomi)
+    ? nomi.filter(nome => typeof nome === "string" && /^[a-f0-9]{32}\.(jpg|png|webp)$/.test(nome))
+    : [];
 }
 
 function caricaUltimoComunicatoHome() {
@@ -89,8 +37,16 @@ function caricaUltimoComunicatoHome() {
     const ultimo = pubblicati[0];
     elemTitolo.textContent = ultimo.titolo;
     elemEstratto.textContent = ultimo.estratto;
-  elemLink.href = `comunicato.php?id=${encodeURIComponent(ultimo.id)}`;
+    elemLink.href = `comunicato.php?id=${encodeURIComponent(ultimo.id)}`;
     elemData.textContent = ultimo.data;
+    const copertina = document.getElementById("home-comunicato-copertina");
+    const [primaFoto] = nomiImmaginiComunicato(ultimo);
+    if (copertina && primaFoto) {
+      copertina.href = elemLink.href;
+      copertina.setAttribute("aria-label", ultimo.titolo);
+      mostraImmagineComunicato(copertina.querySelector("img"), primaFoto);
+      copertina.hidden = false;
+    }
   }
 }
 
@@ -115,7 +71,25 @@ function caricaListaComunicati() {
     scheda.querySelector("small").textContent = `COMUNICATO N. ${c.id} • ${c.data}`;
     scheda.querySelector("h3").textContent = c.titolo;
     scheda.querySelector("p").textContent = c.estratto;
-    scheda.querySelector("a").href = `comunicato.php?id=${encodeURIComponent(c.id)}`;
+    const url = `comunicato.php?id=${encodeURIComponent(c.id)}`;
+    scheda.querySelector("a").href = url;
+    const [primaFoto] = nomiImmaginiComunicato(c);
+    if (primaFoto) {
+      const card = scheda.querySelector("article");
+      const testo = document.createElement("div");
+      testo.append(...card.childNodes);
+      const linkFoto = document.createElement("a");
+      linkFoto.href = url;
+      linkFoto.setAttribute("aria-label", c.titolo);
+      const foto = document.createElement("img");
+      foto.className = "copertina-comunicato";
+      foto.alt = "";
+      foto.loading = "lazy";
+      mostraImmagineComunicato(foto, primaFoto);
+      linkFoto.append(foto);
+      card.classList.add("scheda-comunicato-con-foto");
+      card.append(linkFoto, testo);
+    }
     container.append(scheda);
   });
 }
@@ -158,11 +132,53 @@ function caricaSingoloComunicato() {
   elemTitolo.textContent = articolo.titolo;
   elemData.textContent = `Pubblicato il ${articolo.data}`;
   copiaCorpoComunicato(articolo.testo, elemTesto);
+  mostraFotoDettaglio(articolo);
+}
+
+function mostraFotoDettaglio(articolo) {
+  const [primaFoto, ...altre] = nomiImmaginiComunicato(articolo);
+  const copertina = document.getElementById("comunicato-copertina");
+  if (!primaFoto || !copertina) return;
+
+  mostraImmagineComunicato(copertina, primaFoto);
+  copertina.hidden = false;
+  if (altre.length === 0) return;
+
+  const galleria = document.getElementById("comunicato-galleria");
+  const foto = galleria.querySelector(".galleria-comunicato-foto");
+  const [indietro, avanti] = galleria.querySelectorAll("button");
+  altre.forEach((nome, indice) => {
+    const img = document.createElement("img");
+    img.alt = `Foto ${indice + 2} del comunicato`;
+    img.loading = "lazy";
+    img.addEventListener("load", aggiornaFrecce);
+    mostraImmagineComunicato(img, nome);
+    foto.append(img);
+  });
+  galleria.hidden = false;
+
+  function aggiornaFrecce() {
+    indietro.disabled = foto.scrollLeft < 1;
+    avanti.disabled = foto.scrollLeft + foto.clientWidth >= foto.scrollWidth - 1;
+  }
+  for (const freccia of [indietro, avanti]) {
+    freccia.addEventListener("click", () => {
+      const sinistra = foto.getBoundingClientRect().left;
+      const posizioni = Array.from(foto.children, img =>
+        img.getBoundingClientRect().left - sinistra
+      );
+      const distanza = freccia === avanti
+        ? posizioni.find(posizione => posizione > 1)
+        : posizioni.reverse().find(posizione => posizione < -1);
+      if (distanza !== undefined) foto.scrollBy({ left: distanza });
+    });
+  }
+  foto.addEventListener("scroll", aggiornaFrecce, { passive: true });
+  window.addEventListener("resize", aggiornaFrecce);
+  aggiornaFrecce();
 }
 
 /**
  * 3. AVVIO AUTOMATICO ALLA CARICA DELLA PAGINA
  */
-document.addEventListener("DOMContentLoaded", () => {
-  caricaDatiDaJson();
-});
+document.addEventListener("DOMContentLoaded", caricaDatiPagina);

@@ -2,6 +2,8 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+require_once __DIR__ . '/dati_pagina.php';
+header('Cache-Control: no-store');
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -15,6 +17,7 @@ if (session_status() === PHP_SESSION_NONE) {
   <link rel="apple-touch-icon" href="img/stemma.png">
   
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="immagini-comunicato.css?v=6">
   <style>
     .btn-floating-add {
       position: fixed;
@@ -75,6 +78,8 @@ if (session_status() === PHP_SESSION_NONE) {
       <a href="nuovo_comunicato.php" class="btn-floating-add" title="Aggiungi nuovo comunicato">+</a>
   <?php endif; ?>
 
-  <script src="script.js?v=2"></script>
+  <?php stampaDatiPagina(['comunicati' => leggiDatiPagina('comunicati.json')]); ?>
+  <script src="immagini-comunicato.js" defer></script>
+  <script src="script.js?v=4" defer></script>
 </body>
 </html>
