@@ -1,6 +1,11 @@
 <?php
 session_start();
-include 'connessione.php';
+$localDb = PHP_SAPI === 'cli-server' ? getenv('RASPU_LOCAL_DB') : false;
+if ($localDb !== false && $localDb !== '') {
+    $pdo = new PDO('sqlite:' . $localDb);
+} else {
+    require __DIR__ . '/connessione.php';
+}
 
 $errore = "";
 $loginRiuscito = false;

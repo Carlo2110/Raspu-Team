@@ -22,3 +22,19 @@ Il progetto è una web application leggera e veloce, sviluppata artigianalmente 
 
 ---
 *Dalla fondazione alla, un giorno, conquista della lega.*
+
+## Sviluppo in locale su Windows
+
+Fai doppio clic su `AVVIO_LOCALE.cmd` nella cartella del repository. Lo script avvia il server PHP e apre la home in Chrome appena risponde.
+
+Per avviare il server da PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\avvia-locale.ps1
+```
+
+Lo script usa PHP di Laragon, oppure PHP disponibile nel PATH, con l'estensione `pdo_sqlite`. Non serve avviare MySQL né spostare la cartella sotto `laragon/www`.
+
+Apri [Admin locale](http://127.0.0.1:8767/admin.php) e accedi con `admin-locale` e la password mostrata al primo avvio. Per scegliere una password, esegui `.\AVVIO_LOCALE.cmd -ScegliPassword`. Per generarne una nuova, usa `-ResetPassword`. Il database di prova resta in `%LOCALAPPDATA%\Raspu-Team`. Premi Ctrl+C per fermare il server.
+
+`connessione.php` è ignorato da Git. Altervista usa la propria copia sul server. Le azioni sui comunicati e sulle partite scrivono nei JSON del checkout locale. Controlla quei file prima di fare commit, oppure usa un checkout di prova per le operazioni di scrittura.
