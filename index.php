@@ -1,5 +1,28 @@
 <?php
 session_start();
+require_once __DIR__ . '/dati_pagina.php';
+require_once __DIR__ . '/campionato_dati.php';
+header('Cache-Control: no-store');
+
+$riepilogo = riepilogoRaspuCampionato(caricaArchivioCampionato());
+$partitaHome = $riepilogo['partita'];
+$ultimaPartita = $riepilogo['ultima'];
+$testoMatch = 'Calendario non disponibile';
+if ($ultimaPartita !== null) {
+    $testoMatch = sprintf(
+        'Ultimo turno: %s %d-%d %s',
+        $ultimaPartita['casa'],
+        $ultimaPartita['gol_casa'],
+        $ultimaPartita['gol_fuori'],
+        $ultimaPartita['fuori']
+    );
+} elseif ($partitaHome !== null) {
+    $testoMatch = nomeSquadraCampionato($partitaHome['casa']) === 'raspu team' ? 'Partita in Casa' : 'Partita in Trasferta';
+}
+
+$maiuscoloSquadra = static function (string $nome): string {
+    return function_exists('mb_strtoupper') ? mb_strtoupper($nome, 'UTF-8') : strtoupper($nome);
+};
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -24,6 +47,7 @@ session_start();
   <meta property="og:type" content="website" />
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="immagini-comunicato.css?v=3">
 </head>
 <body>
 
@@ -36,18 +60,15 @@ session_start();
       <!-- Box Prossima Partita (Dinamico) -->
       <div class="card-sidebar match-widget">
         <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
-          <span id="giornata-titolo">Prossimo Match</span>
-          <?php if (isset($_SESSION['user'])): ?>
-            <a href="gestione_partita.php" style="background: #28a745; color: white; text-decoration: none; padding: 1px 4px; font-size: 8px; font-weight: bold; border-radius: 2px; text-align: center; line-height: 1; display: inline-block;">aggiorna<br>risultato</a>
-          <?php endif; ?>
+          <a id="giornata-titolo" href="<?= htmlspecialchars($riepilogo['link']) ?>" style="color: inherit; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'"><?= $partitaHome === null ? 'Prossimo Match' : $partitaHome['giornata'] . 'ª Giornata' ?></a>
         </div>
         <div class="card-body match-body">
           <div class="match-teams">
-            <span class="team-home">RASPU TEAM</span>
+            <span class="team-home"><?= htmlspecialchars($maiuscoloSquadra($partitaHome['casa'] ?? 'Raspu Team')) ?></span>
             <span class="vs">VS</span>
-            <span class="team-away">CARICAMENTO...</span>
+            <span class="team-away"><?= htmlspecialchars($maiuscoloSquadra($partitaHome['fuori'] ?? '–')) ?></span>
           </div>
-          <small class="match-date" id="match-data">Calcolo in corso...</small>
+          <small class="match-date" id="match-data"><?= htmlspecialchars($testoMatch) ?></small>
         </div>
       </div>
 
@@ -55,6 +76,9 @@ session_start();
       <div class="card-sidebar">
         <div class="card-header">Ultimo Comunicato</div>
         <div class="card-body">
+          <a id="home-comunicato-copertina" hidden>
+            <img class="copertina-comunicato copertina-comunicato--home" alt="">
+          </a>
           <h4 id="home-comunicato-titolo">Caricamento...</h4>
           <p id="home-comunicato-estratto" class="testo-comunicato"></p>
           <a id="home-comunicato-link" href="#" class="read-more">Leggi tutto →</a>
@@ -95,6 +119,10 @@ session_start();
     </main>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <?php stampaDatiPagina([
+      'comunicati' => leggiDatiPagina('comunicati.json'),
+  ]); ?>
+  <script src="immagini-comunicato.js" defer></script>
+  <script src="script.js?v=6" defer></script>
 </body>
 </html>

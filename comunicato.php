@@ -1,23 +1,21 @@
 <?php
 require_once __DIR__ . '/sicurezza.php';
+require_once __DIR__ . '/dati_pagina.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 $isLogged = isset($_SESSION['user']);
+header('Cache-Control: no-store');
 
 // --- LOGICA BACKEND PHP PER I META TAG WHATSAPP ---
-$fileJson = __DIR__ . '/comunicati.json';
+$comunicati = leggiDatiPagina('comunicati.json');
 $idRichiesto = isset($_GET['id']) ? intval($_GET['id']) : 0;
 $comunicatoTrovato = null;
 
-if (file_exists($fileJson)) {
-    $contenuto = file_get_contents($fileJson);
-    $comunicati = json_decode($contenuto, true) ?: [];
-    foreach ($comunicati as $c) {
-        if (isset($c['id']) && intval($c['id']) === $idRichiesto) {
-            $comunicatoTrovato = $c;
-            break;
-        }
+foreach ($comunicati as $c) {
+    if (isset($c['id']) && intval($c['id']) === $idRichiesto) {
+        $comunicatoTrovato = $c;
+        break;
     }
 }
 
@@ -38,6 +36,7 @@ $urlCorrente = "https://rasputeam.altervista.org/comunicato.php?id=" . $idRichie
   <link rel="apple-touch-icon" href="img/stemma.png">
   
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="immagini-comunicato.css?v=7">
   <style>
     .comunicato-top-bar {
       display: flex;
@@ -186,7 +185,13 @@ $urlCorrente = "https://rasputeam.altervista.org/comunicato.php?id=" . $idRichie
           <!-- STRUTTURA RICHIESTA DA SCRIPT.JS -->
           <small id="comunicato-data" style="color: var(--amaranto); font-weight: bold;"></small>
           <h1 id="comunicato-titolo" style="margin: 10px 0 20px 0; font-size: 1.8rem;"></h1>
+          <img id="comunicato-copertina" class="copertina-comunicato copertina-comunicato--dettaglio" alt="" hidden>
           <div id="comunicato-testo" style="line-height: 1.6;"></div>
+          <section id="comunicato-galleria" class="galleria-comunicato" aria-label="Galleria del comunicato" hidden>
+            <button type="button" aria-label="Foto precedente">‹</button>
+            <div class="galleria-comunicato-foto" tabindex="0" aria-label="Foto del comunicato"></div>
+            <button type="button" aria-label="Foto successiva">›</button>
+          </section>
         </article>
 
       </main>
@@ -209,7 +214,9 @@ $urlCorrente = "https://rasputeam.altervista.org/comunicato.php?id=" . $idRichie
   </div>
   <?php endif; ?>
 
-  <script src="script.js?v=2"></script>
+  <?php stampaDatiPagina(['comunicati' => $comunicati]); ?>
+  <script src="immagini-comunicato.js" defer></script>
+  <script src="script.js?v=5" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", function() {
       const urlParams = new URLSearchParams(window.location.search);

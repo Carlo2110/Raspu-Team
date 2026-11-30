@@ -12,7 +12,7 @@ function formattaTestoComunicato(string $testo): string
     $html = '';
     foreach (explode("\n", trim($testo)) as $riga) {
         $riga = trim($riga);
-        if (!empty($riga)) {
+        if ($riga !== '') {
             $html .= '<p><strong>' . htmlspecialchars($riga, ENT_QUOTES, 'UTF-8') . "</strong></p>\n      ";
         }
         $html .= "<br>\n      ";

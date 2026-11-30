@@ -1,5 +1,8 @@
 <?php
 require_once __DIR__ . '/sicurezza.php';
+require_once __DIR__ . '/formato_comunicato.php';
+require_once __DIR__ . '/dati_pagina.php';
+require_once __DIR__ . '/immagini_comunicato.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -12,16 +15,16 @@ if (!isset($_SESSION['user'])) {
 }
 
 $idDaModificare = $_GET['id'] ?? null;
-if ($idDaModificare === null) {
+if (!is_string($idDaModificare)) {
     header("Location: comunicazioni.php");
     exit;
 }
 
-$jsonPath = 'comunicati.json';
+$jsonPath = __DIR__ . '/comunicati.json';
 $titoloAttuale = '';
 $estrattoAttuale = '';
 $testoGrezzoAttuale = '';
-$dataOriginale = '';
+$immaginiAttuali = [];
 
 if (file_exists($jsonPath)) {
     $jsonContent = file_get_contents($jsonPath);
@@ -32,17 +35,8 @@ if (file_exists($jsonPath)) {
             if ($c['id'] === $idDaModificare) {
                 $titoloAttuale = $c['titolo'];
                 $estrattoAttuale = $c['estratto'];
-                $testoHtml = trim($c['testo']);
-                $dataOriginale = $c['data'];
-
-                // Pulisce l'HTML per rimettere il testo grezzo nella textarea
-                $testoPulito = strip_tags($testoHtml, '<br>');
-                $testoGrezzoAttuale = str_replace(['<br>', "\n    "], ["\n", ""], $testoPulito);
-                $testoGrezzoAttuale = trim(preg_replace("/\n\s*\n/", "\n", $testoGrezzoAttuale));
-                
-                // Rimuove la firma fissa finale se presente
-                $testoGrezzoAttuale = preg_replace('/Il presidente\s*Carlo Maria Piccolo/i', '', $testoGrezzoAttuale);
-                $testoGrezzoAttuale = trim($testoGrezzoAttuale);
+                $testoGrezzoAttuale = testoPerEditorComunicato($c);
+                $immaginiAttuali = immaginiComunicato($c);
                 break;
             }
         }
@@ -54,43 +48,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verificaCsrf();
     $nuovoTitolo = trim($_POST['titolo'] ?? '');
     $nuovoEstratto = trim($_POST['estratto'] ?? '');
-    $nuovoTestoInput = trim($_POST['testo'] ?? '');
+    $nuovoTestoInput = normalizzaRigheComunicato($_POST['testo'] ?? '');
 
-    if (!empty($nuovoTitolo) && !empty($nuovoEstratto) && !empty($nuovoTestoInput)) {
-        
-        $righe = explode("\n", str_replace(["\r\n", "\r"], "\n", $nuovoTestoInput));
-        $testoFormattato = "";
-        
-        foreach ($righe as $riga) {
-            $rigaPulita = trim($riga);
-            if (!empty($rigaPulita)) {
-                $testoFormattato .= "<p><strong>" . htmlspecialchars($rigaPulita, ENT_QUOTES, 'UTF-8') . "</strong></p><br>";
-            } else {
-                $testoFormattato .= "<br>";
-            }
-        }
-        
-        $testoFormattato .= "<p><i>Il presidente</i></p><p><i>Carlo Maria Piccolo</i></p>";
-
-        // Aggiorna il file JSON
-        if (file_exists($jsonPath)) {
-            $comunicati = json_decode(file_get_contents($jsonPath), true);
-            if (is_array($comunicati)) {
-                foreach ($comunicati as &$c) {
-                    if ($c['id'] === $idDaModificare) {
-                        $c['titolo'] = $nuovoTitolo;
-                        $c['estratto'] = $nuovoEstratto;
-                        $c['testo'] = $testoFormattato;
-                        // Mantiene la data originale o la aggiorna se preferisci
-                        break;
-                    }
+    if (!empty($nuovoTitolo) && !empty($nuovoEstratto) && trim($nuovoTestoInput) !== '') {
+        aggiornaArchivioComunicati(static function (array &$comunicati, array &$caricate) use ($idDaModificare, $nuovoTitolo, $nuovoEstratto, $nuovoTestoInput): void {
+            foreach ($comunicati as &$c) {
+                if ($c['id'] !== $idDaModificare) {
+                    continue;
                 }
-                unset($c);
-                file_put_contents($jsonPath, json_encode($comunicati, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+                $c['titolo'] = $nuovoTitolo;
+                $c['estratto'] = $nuovoEstratto;
+                if ($nuovoTestoInput !== testoPerEditorComunicato($c)) {
+                    $c['testo'] = formattaTestoComunicato($nuovoTestoInput);
+                    $c['testo_originale'] = $nuovoTestoInput;
+                }
+                $immagini = caricaImmaginiComunicato(immaginiComunicato($c), $caricate);
+                if ($immagini) {
+                    $c['immagini'] = $immagini;
+                } else {
+                    unset($c['immagini']);
+                }
+                return;
             }
-        }
+            throw new InvalidArgumentException('Il comunicato non è più disponibile.');
+        });
 
-        header("Location: comunicato.php?id=" . $idDaModificare);
+        header('Location: ' . urlDopoAggiornamento('comunicato.php?id=' . rawurlencode($idDaModificare)), true, 303);
         exit;
     }
 }
@@ -107,6 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link rel="apple-touch-icon" href="img/stemma.png">
   
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="immagini-comunicato.css?v=2">
   <style>
     .form-container {
       background: var(--bianco-sporco, #f4eee1);
@@ -178,7 +162,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <div class="container">
     <div class="form-container">
       <h2>Modifica Comunicato Ufficiale (N. <?php echo htmlspecialchars($idDaModificare); ?>)</h2>
-      <form action="modifica_comunicato.php?id=<?php echo htmlspecialchars($idDaModificare); ?>" method="POST">
+      <form action="modifica_comunicato.php?id=<?php echo htmlspecialchars($idDaModificare); ?>" method="POST" enctype="multipart/form-data">
         <?= csrfCampo() ?>
         
         <div class="form-group">
@@ -193,8 +177,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div class="form-group">
           <label for="testo">Testo (Ogni riga andrà a capo in automatico):</label>
-          <textarea id="testo" name="testo" required><?php echo htmlspecialchars($testoGrezzoAttuale, ENT_QUOTES, 'UTF-8'); ?></textarea>
+          <textarea id="testo" name="testo" required><?php echo "\n" . htmlspecialchars($testoGrezzoAttuale, ENT_QUOTES, 'UTF-8'); ?></textarea>
         </div>
+
+        <?php campoImmaginiComunicato($immaginiAttuali); ?>
 
         <div>
           <button type="submit" class="btn-salva">Salva Modifiche</button>
@@ -205,5 +191,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
   </div>
 
+  <script src="immagini-comunicato.js" defer></script>
 </body>
 </html>

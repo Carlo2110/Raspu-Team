@@ -2,11 +2,15 @@
 
 Il workflow **Sincronizza Altervista** pubblica da `main` i file del sito elencati in `altervista.py`, il README e le immagini tracciate sotto `img/`. I file remoti vengono aggiornati singolarmente e il deploy non elimina file dal server. Aggiungi eventuali nuove pagine all'elenco prima di pubblicarle.
 
-Un push pubblica i JSON modificati nel push. Un deploy avviato a mano considera i JSON modificati nell'ultimo commit. Se un JSON è cambiato anche su Altervista, integra le modifiche online prima di ripubblicarlo. I dati di prova salvati in locale vanno lasciati fuori dai commit destinati al sito.
+Pubblica comunicati e risultati dall'Admin su Altervista. I deploy preservano `comunicati.json` e `campionato.json` online. Un push che modifica solo questi archivi non avvia il deploy. Lascia i dati di prova fuori dai commit.
 
-Per allineare tutti i file del sito alla versione di GitHub, avvia manualmente **deploy-full**. Questa operazione usa `main` anche per i due JSON e sostituisce le eventuali differenze già presenti su Altervista. Prima di avviarla, verifica di voler pubblicare i comunicati e i risultati presenti su GitHub. Se un JSON cambia durante il deploy, la relativa sostituzione viene bloccata.
+Il primo deploy carica `campionato.json` se la cartella remota ne è priva. Da quel momento, aggiorna i risultati da **Campionato → Gestione campionato** su Altervista. Calendario, Classifica e riquadro partite della home leggono tutti da questo archivio.
 
-L'import legge soltanto `comunicati.json` e `partite.json` e crea un commit su `main` quando cambia il contenuto. Un pull porta gli aggiornamenti in locale. Il deploy lascia sul server `connessione.php` e `.htaccess` e non pubblica gli strumenti locali, i file GitHub o i generatori di password.
+Sia **deploy** sia **deploy-full** pubblicano tutti i file del sito previsti dallo script. **deploy-full** rimane disponibile come opzione manuale e applica le stesse protezioni agli archivi online.
+
+L'import legge `comunicati.json` e `campionato.json` da Altervista e crea un commit su `main` quando cambia il contenuto. Un pull porta gli aggiornamenti in locale. Il deploy lascia sul server `connessione.php` e `.htaccess` e non pubblica gli strumenti locali, i file GitHub o i generatori di password.
+
+Le foto caricate dall'Admin restano su Altervista nella cartella `img/comunicati/`. Il JSON importato contiene i riferimenti alle foto. Per includere gli allegati in un backup del sito, salva anche quella cartella.
 
 ## Prima attivazione
 

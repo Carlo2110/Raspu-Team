@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/sicurezza.php';
+require_once __DIR__ . '/immagini_comunicato.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -22,6 +23,7 @@ if (!isset($_SESSION['user'])) {
   <link rel="apple-touch-icon" href="img/stemma.png">
   
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="immagini-comunicato.css?v=2">
   <style>
     .form-container {
       background-color: var(--container-bg, #fdfbf7);
@@ -100,7 +102,7 @@ if (!isset($_SESSION['user'])) {
       <h2>PUBBLICA NUOVO COMUNICATO</h2>
       <p style="margin-bottom: 20px; color: #555;">Compila i campi sottostanti per emettere un nuovo comunicato ufficiale della presidenza.</p>
 
-      <form action="salva_comunicato.php" method="POST">
+      <form action="salva_comunicato.php" method="POST" enctype="multipart/form-data">
         <?= csrfCampo() ?>
         
         <div class="form-group">
@@ -118,6 +120,8 @@ if (!isset($_SESSION['user'])) {
           <textarea id="testo" name="testo" rows="8" placeholder="Scrivi qui il corpo del comunicato..." required></textarea>
         </div>
 
+        <?php campoImmaginiComunicato(); ?>
+
         <div class="firma-box">
           <p>La firma verrà aggiunta automaticamente alla fine:</p>
           <p><b>Il presidente</b><br><b>Carlo Maria Piccolo</b></p>
@@ -132,6 +136,6 @@ if (!isset($_SESSION['user'])) {
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="immagini-comunicato.js" defer></script>
 </body>
 </html>

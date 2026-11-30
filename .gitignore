@@ -1,1 +1,7 @@
 /connessione.php
+/img/comunicati/
+/.comunicati.lock
+/.comunicati-*
+/.campionato.lock
+/.campionato-*
+/output/anteprima-campionato.html
