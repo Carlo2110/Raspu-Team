@@ -1,0 +1,49 @@
+name: Sincronizza Altervista
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - comunicati.json
+      - partite.json
+      - README.md
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [check, deploy, import]
+        default: check
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.ALTERVISTA_SYNC_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      ALTERVISTA_HOST: ${{ vars.ALTERVISTA_HOST }}
+      ALTERVISTA_PATH: ${{ vars.ALTERVISTA_PATH }}
+      ALTERVISTA_USER: ${{ secrets.ALTERVISTA_USER }}
+      ALTERVISTA_PASSWORD: ${{ secrets.ALTERVISTA_PASSWORD }}
+      OPERATION: ${{ inputs.operation || (github.event_name == 'schedule' && 'import' || 'deploy') }}
+    concurrency:
+      group: altervista-${{ inputs.operation || (github.event_name == 'schedule' && 'import' || 'deploy') }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Sincronizza via FTPS
+        run: python3 .github/altervista.py "$OPERATION"
+      - name: Registra i contenuti importati
+        if: env.OPERATION == 'import'
+        run: |
+          git add -- comunicati.json partite.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Aggiorna comunicati e risultati da Altervista'
+          git push origin HEAD:main
