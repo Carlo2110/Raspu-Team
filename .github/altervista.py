@@ -14,14 +14,14 @@ SITE_FILES = frozenset("""
 admin.php comunicato.php comunicazioni.php elimina_comunicato.php
 formato_comunicato.php gestione_partita.php header.php index.php logout.php
 modifica_comunicato.php modulo_comunicato.php nuovo_comunicato.php palmares.php
-rosa.php rosa_2026-27.php salva_comunicato.php script.js style.css
+rosa.php rosa_2026-27.php salva_comunicato.php script.js sicurezza.php style.css README.md
 """.split())
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".avif"}
 
 
 def deploy_files():
     tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8")
-    for name in tracked.split("\0"):
+    for name in sorted(tracked.split("\0"), key=lambda name: name != "sicurezza.php"):
         path = Path(name)
         if name in SITE_FILES or (
             name.startswith("img/") and path.suffix.lower() in IMAGE_EXTENSIONS
@@ -29,9 +29,9 @@ def deploy_files():
             yield path
 
 
-def deploy(ftp):
+def deploy(ftp, content_updates):
     directories = set()
-    for path in deploy_files():
+    for path in (*deploy_files(), *(Path(name) for name in content_updates)):
         remote = path.as_posix()
         for directory in reversed(list(path.parents)[:-1]):
             folder = directory.as_posix()
@@ -46,8 +46,13 @@ def deploy(ftp):
         try:
             with path.open("rb") as source:
                 ftp.storbinary(f"STOR {temporary}", source)
+            if remote in content_updates:
+                previous, desired = content_updates[remote]
+                _, online = read_content(ftp, remote)
+                if online != previous and online != desired:
+                    raise ValueError(f"{remote} è cambiato su Altervista. Integra gli aggiornamenti online prima di riprovare.")
             ftp.rename(temporary, remote)
-        except ftplib.all_errors:
+        except (OSError, EOFError, ftplib.Error, ValueError):
             try:
                 ftp.delete(temporary)
             except ftplib.all_errors:
@@ -56,20 +61,39 @@ def deploy(ftp):
         print(f"Pubblicato: {remote}")
 
 
-def validated_content(ftp):
-    files = {}
-    for name in CONTENT_FILES:
-        received = io.BytesIO()
-        ftp.retrbinary(f"RETR {name}", received.write)
-        data = received.getvalue()
-        entries = json.loads(data)
-        key = "id" if name == "comunicati.json" else "giornata"
-        if not isinstance(entries, list) or not all(
-            isinstance(entry, dict) and key in entry for entry in entries
-        ):
-            raise ValueError(f"Formato inatteso: {name}")
-        files[name] = (data, entries)
-    return files
+def parse_content(name, data):
+    entries = json.loads(data)
+    key = "id" if name == "comunicati.json" else "giornata"
+    if not isinstance(entries, list) or not all(
+        isinstance(entry, dict) and key in entry for entry in entries
+    ):
+        raise ValueError(f"Formato inatteso: {name}")
+    return entries
+
+
+def read_content(ftp, name):
+    received = io.BytesIO()
+    ftp.retrbinary(f"RETR {name}", received.write)
+    data = received.getvalue()
+    return data, parse_content(name, data)
+
+
+def changed_content(contents):
+    base = os.environ.get("DEPLOY_BASE") or "HEAD^"
+    names = subprocess.check_output(
+        ["git", "diff", "--name-only", base, "HEAD", "--", *CONTENT_FILES], text=True
+    ).splitlines()
+    updates = {}
+    for name in names:
+        previous = parse_content(name, subprocess.check_output(["git", "show", f"{base}:{name}"]))
+        desired = parse_content(name, Path(name).read_bytes())
+        _, online = contents[name]
+        if online == desired:
+            continue
+        if online != previous:
+            raise ValueError(f"{name} è cambiato su Altervista. Integra gli aggiornamenti online prima di riprovare.")
+        updates[name] = (previous, desired)
+    return updates
 
 
 def main():
@@ -86,10 +110,10 @@ def main():
         ftp.prot_p()
         ftp.cwd(os.environ["ALTERVISTA_PATH"])
         ftp.site_root = ftp.pwd()
-        contents = validated_content(ftp)
+        contents = {name: read_content(ftp, name) for name in CONTENT_FILES}
 
         if operation == "deploy":
-            deploy(ftp)
+            deploy(ftp, changed_content(contents))
         elif operation == "import":
             for name, (data, remote_entries) in contents.items():
                 path = Path(name)

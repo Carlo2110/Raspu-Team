@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/sicurezza.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -50,6 +51,7 @@ if (file_exists($jsonPath)) {
 
 // Se viene inviato il form di modifica
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verificaCsrf();
     $nuovoTitolo = trim($_POST['titolo'] ?? '');
     $nuovoEstratto = trim($_POST['estratto'] ?? '');
     $nuovoTestoInput = trim($_POST['testo'] ?? '');
@@ -177,6 +179,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="form-container">
       <h2>Modifica Comunicato Ufficiale (N. <?php echo htmlspecialchars($idDaModificare); ?>)</h2>
       <form action="modifica_comunicato.php?id=<?php echo htmlspecialchars($idDaModificare); ?>" method="POST">
+        <?= csrfCampo() ?>
         
         <div class="form-group">
           <label for="titolo">Titolo del Comunicato:</label>

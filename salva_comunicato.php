@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/sicurezza.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -11,6 +12,7 @@ if (!isset($_SESSION['user'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verificaCsrf();
     $titolo = trim($_POST['titolo'] ?? '');
     $estratto = trim($_POST['estratto'] ?? '');
     $testoInput = trim($_POST['testo'] ?? '');

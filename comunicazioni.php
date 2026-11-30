@@ -75,6 +75,6 @@ if (session_status() === PHP_SESSION_NONE) {
       <a href="nuovo_comunicato.php" class="btn-floating-add" title="Aggiungi nuovo comunicato">+</a>
   <?php endif; ?>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

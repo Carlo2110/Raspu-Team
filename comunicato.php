@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/sicurezza.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -193,18 +194,22 @@ $urlCorrente = "https://rasputeam.altervista.org/comunicato.php?id=" . $idRichie
   </div>
 
   <!-- MODALE DI CONFERMA ELIMINAZIONE -->
+  <?php if ($isLogged): ?>
   <div id="modalElimina" class="modal-overlay" style="display: none;">
     <div class="modal-box">
       <h3>CONFERMA ELIMINAZIONE</h3>
       <p>Sei sicuro di voler eliminare definitivamente questo comunicato ufficiale? Questa operazione non può essere annullata.</p>
-      <div class="modal-buttons">
-        <button id="btnAnnullaModale" class="btn-modal-annulla">Annulla</button>
-        <a id="btnConfermaElimina" href="#" class="btn-modal-conferma">Conferma</a>
-      </div>
+      <form class="modal-buttons" method="POST" action="elimina_comunicato.php">
+        <?= csrfCampo() ?>
+        <input type="hidden" name="id" id="idDaEliminare">
+        <button type="button" id="btnAnnullaModale" class="btn-modal-annulla">Annulla</button>
+        <button type="submit" class="btn-modal-conferma">Conferma</button>
+      </form>
     </div>
   </div>
+  <?php endif; ?>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function() {
       const urlParams = new URLSearchParams(window.location.search);
@@ -215,14 +220,14 @@ $urlCorrente = "https://rasputeam.altervista.org/comunicato.php?id=" . $idRichie
         const btnDel = document.getElementById('linkElimina');
         const modal = document.getElementById('modalElimina');
         const btnAnnullaModale = document.getElementById('btnAnnullaModale');
-        const btnConfermaElimina = document.getElementById('btnConfermaElimina');
+        const idDaEliminare = document.getElementById('idDaEliminare');
 
-        if (btnMod) btnMod.href = 'modifica_comunicato.php?id=' + id;
+        if (btnMod) btnMod.href = 'modifica_comunicato.php?id=' + encodeURIComponent(id);
         
         if (btnDel && modal) {
           btnDel.addEventListener('click', function(e) {
             e.preventDefault();
-            btnConfermaElimina.href = 'elimina_comunicato.php?id=' + id;
+            idDaEliminare.value = id;
             modal.style.display = 'flex';
           });
         }

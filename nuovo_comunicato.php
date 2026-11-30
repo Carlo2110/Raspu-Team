@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/sicurezza.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -100,6 +101,7 @@ if (!isset($_SESSION['user'])) {
       <p style="margin-bottom: 20px; color: #555;">Compila i campi sottostanti per emettere un nuovo comunicato ufficiale della presidenza.</p>
 
       <form action="salva_comunicato.php" method="POST">
+        <?= csrfCampo() ?>
         
         <div class="form-group">
           <label for="titolo">Titolo del Comunicato:</label>

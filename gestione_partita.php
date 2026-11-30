@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/sicurezza.php';
 session_start();
 
 // Sicurezza: se non sei loggato come presidente, via da qui
@@ -28,6 +29,7 @@ foreach ($partite as $index => $giornata) {
 
 // Gestione dell'invio del form
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verificaCsrf();
     $azione = $_POST['azione'] ?? '';
 
     if ($indiceAttivo !== null) {
@@ -227,6 +229,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p><strong>Incontro:</strong> <?php echo htmlspecialchars($match['casa']); ?> vs <?php echo htmlspecialchars($match['fuori']); ?></p>
 
         <form id="formGestione" method="POST" style="margin-top: 20px;">
+          <?= csrfCampo() ?>
           <input type="hidden" name="azione" id="inputAzione" value="">
           
           <div class="form-group">

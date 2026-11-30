@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/sicurezza.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -9,9 +10,15 @@ if (!isset($_SESSION['user'])) {
     exit;
 }
 
-$idDaEliminare = $_GET['id'] ?? null;
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Allow: POST');
+    http_response_code(405);
+    exit;
+}
+verificaCsrf();
+$idDaEliminare = $_POST['id'] ?? null;
 
-if ($idDaEliminare !== null) {
+if (is_string($idDaEliminare)) {
     $jsonPath = 'comunicati.json';
     
     if (file_exists($jsonPath)) {

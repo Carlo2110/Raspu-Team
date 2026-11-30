@@ -89,7 +89,7 @@ function caricaUltimoComunicatoHome() {
     const ultimo = pubblicati[0];
     elemTitolo.textContent = ultimo.titolo;
     elemEstratto.textContent = ultimo.estratto;
-    elemLink.href = `comunicato.php?id=${ultimo.id}`;
+  elemLink.href = `comunicato.php?id=${encodeURIComponent(ultimo.id)}`;
     elemData.textContent = ultimo.data;
   }
 }
@@ -98,20 +98,47 @@ function caricaListaComunicati() {
   const container = document.getElementById("lista-comunicati");
   if (!container) return;
 
-  container.innerHTML = "";
+  container.replaceChildren();
   const pubblicati = comunicati.filter(c => c.id !== "0");
 
+  const modello = document.createElement("template");
+  modello.innerHTML = `
+    <article class="card-sidebar" style="padding: 15px;">
+      <small style="color: var(--amaranto); font-weight: bold;"></small>
+      <h3 style="margin: 5px 0 10px 0;"></h3>
+      <p style="font-weight: normal; margin-bottom: 10px;"></p>
+      <a class="read-more">Leggi il comunicato completo →</a>
+    </article>
+  `;
   pubblicati.forEach(c => {
-    const html = `
-      <article class="card-sidebar" style="padding: 15px;">
-        <small style="color: var(--amaranto); font-weight: bold;">COMUNICATO N. ${c.id} • ${c.data}</small>
-        <h3 style="margin: 5px 0 10px 0;">${c.titolo}</h3>
-        <p style="font-weight: normal; margin-bottom: 10px;">${c.estratto}</p>
-        <a href="comunicato.php?id=${c.id}" class="read-more">Leggi il comunicato completo →</a>
-      </article>
-    `;
-    container.innerHTML += html;
+    const scheda = modello.content.cloneNode(true);
+    scheda.querySelector("small").textContent = `COMUNICATO N. ${c.id} • ${c.data}`;
+    scheda.querySelector("h3").textContent = c.titolo;
+    scheda.querySelector("p").textContent = c.estratto;
+    scheda.querySelector("a").href = `comunicato.php?id=${encodeURIComponent(c.id)}`;
+    container.append(scheda);
   });
+}
+
+function copiaCorpoComunicato(html, destinazione) {
+  const modello = document.createElement("template");
+  modello.innerHTML = html;
+  const tagConsentiti = new Set(["p", "strong", "br", "i", "b"]);
+
+  function copiaNodi(origine, arrivo) {
+    for (const nodo of origine.childNodes) {
+      if (nodo.nodeType === Node.TEXT_NODE) {
+        arrivo.append(nodo.textContent);
+      } else if (nodo.namespaceURI === "http://www.w3.org/1999/xhtml" && tagConsentiti.has(nodo.localName)) {
+        const elemento = document.createElement(nodo.localName);
+        copiaNodi(nodo, elemento);
+        arrivo.append(elemento);
+      }
+    }
+  }
+
+  destinazione.replaceChildren();
+  copiaNodi(modello.content, destinazione);
 }
 
 function caricaSingoloComunicato() {
@@ -127,9 +154,10 @@ function caricaSingoloComunicato() {
   const pubblicati = comunicati.filter(c => c.id !== "0");
   const articolo = comunicati.find(c => c.id === id) || pubblicati[0] || comunicati[0];
 
-  elemTitolo.innerHTML = articolo.titolo;
+  if (!articolo) return;
+  elemTitolo.textContent = articolo.titolo;
   elemData.textContent = `Pubblicato il ${articolo.data}`;
-  elemTesto.innerHTML = articolo.testo;
+  copiaCorpoComunicato(articolo.testo, elemTesto);
 }
 
 /**

@@ -3,10 +3,6 @@ name: Sincronizza Altervista
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - comunicati.json
-      - partite.json
-      - README.md
   schedule:
     - cron: '17,47 * * * *'
   workflow_dispatch:
@@ -31,13 +27,15 @@ jobs:
       ALTERVISTA_USER: ${{ secrets.ALTERVISTA_USER }}
       ALTERVISTA_PASSWORD: ${{ secrets.ALTERVISTA_PASSWORD }}
       OPERATION: ${{ inputs.operation || (github.event_name == 'schedule' && 'import' || 'deploy') }}
+      DEPLOY_BASE: ${{ github.event.before }}
     concurrency:
-      group: altervista-${{ inputs.operation || (github.event_name == 'schedule' && 'import' || 'deploy') }}
+      group: altervista-sync
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ env.OPERATION == 'deploy' && github.sha || 'main' }}
+          fetch-depth: 0
       - name: Sincronizza via FTPS
         run: python3 .github/altervista.py "$OPERATION"
       - name: Registra i contenuti importati

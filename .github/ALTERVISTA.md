@@ -1,8 +1,10 @@
 # Sincronizzazione con Altervista
 
-Il workflow **Sincronizza Altervista** pubblica da `main` i file del sito elencati in `altervista.py` e le immagini tracciate sotto `img/`. I file remoti vengono aggiornati singolarmente e il deploy non elimina file dal server. Aggiungi eventuali nuove pagine all'elenco prima di pubblicarle.
+Il workflow **Sincronizza Altervista** pubblica da `main` i file del sito elencati in `altervista.py`, il README e le immagini tracciate sotto `img/`. I file remoti vengono aggiornati singolarmente e il deploy non elimina file dal server. Aggiungi eventuali nuove pagine all'elenco prima di pubblicarle.
 
-Altervista è la fonte di verità per `comunicati.json` e `partite.json`. Il workflow importa entrambi via FTPS e crea un commit su `main` solo quando i contenuti cambiano. Un normale pull porta quegli aggiornamenti in locale. Il deploy lascia sul server i JSON, `connessione.php` e `.htaccess`.
+Un push pubblica i JSON modificati nel push. Un deploy avviato a mano considera i JSON modificati nell'ultimo commit. Se un JSON è cambiato anche su Altervista, integra le modifiche online prima di ripubblicarlo. I dati di prova salvati in locale vanno lasciati fuori dai commit destinati al sito.
+
+L'import legge soltanto `comunicati.json` e `partite.json` e crea un commit su `main` quando cambia il contenuto. Un pull porta gli aggiornamenti in locale. Il deploy lascia sul server `connessione.php` e `.htaccess` e non pubblica gli strumenti locali, i file GitHub o i generatori di password.
 
 ## Prima attivazione
 

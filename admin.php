@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/sicurezza.php';
 $localDb = PHP_SAPI === 'cli-server' ? getenv('RASPU_LOCAL_DB') : false;
 if ($localDb !== false && $localDb !== '') {
     $pdo = new PDO('sqlite:' . $localDb);
@@ -11,16 +12,22 @@ $errore = "";
 $loginRiuscito = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verificaCsrf();
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
 
     // Usiamo $pdo definito in connessione.php
-    $stmt = $pdo->prepare("SELECT password FROM utenti WHERE username = ?");
-    $stmt->execute([$username]);
-    $user = $stmt->fetch();
+    $user = false;
+    if (is_string($username) && is_string($password)) {
+        $stmt = $pdo->prepare("SELECT password FROM utenti WHERE username = ?");
+        $stmt->execute([$username]);
+        $user = $stmt->fetch();
+    }
 
     // Verifichiamo l'utente e la password, ma diamo un errore generico
     if ($user && password_verify($password, $user['password'])) {
+        session_regenerate_id(true);
+        unset($_SESSION['csrf']);
         $_SESSION['user'] = $username;
         $loginRiuscito = true;
     } else {
@@ -65,6 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <?php endif; ?>
 
       <form action="admin.php" method="POST">
+        <?= csrfCampo() ?>
         <div style="margin-bottom: 15px; text-align: left;">
           <label style="display: block; font-weight: bold; margin-bottom: 5px; color: var(--amaranto, #6b1d1d);">Username:</label>
           <input type="text" name="username" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 1rem;">
