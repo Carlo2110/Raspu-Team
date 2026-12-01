@@ -68,6 +68,7 @@ function riepilogoRaspuCampionato(array $archivio): array
             $partita['giornata'] = (int) $giornata;
             if ($partita['gol_casa'] !== null && $partita['gol_fuori'] !== null) {
                 $ultima = $partita;
+                $prossima = null;
             } elseif ($prossima === null) {
                 $prossima = $partita;
             }
