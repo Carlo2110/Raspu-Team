@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/sicurezza.php';
 require_once __DIR__ . '/dati_pagina.php';
+require_once __DIR__ . '/immagini_comunicato.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -21,8 +22,17 @@ foreach ($comunicati as $c) {
 
 // Titolo dinamico senza "Comunicato N."
 $titoloPagina = $comunicatoTrovato ? $comunicatoTrovato['titolo'] . " - Raspu Team" : "Comunicato Ufficiale - Raspu Team";
-$descrizioneMeta = $comunicatoTrovato ? (isset($comunicatoTrovato['estratto']) ? $comunicatoTrovato['estratto'] : mb_substr(strip_tags($comunicatoTrovato['testo']), 0, 120) . "...") : "Comunicato ufficiale diramato dalla presidenza del Raspu Team.";
-$urlCorrente = "https://rasputeam.altervista.org/comunicato.php?id=" . $idRichiesto;
+$descrizioneMeta = trim($comunicatoTrovato['estratto'] ?? '');
+if ($descrizioneMeta === '' && $comunicatoTrovato !== null) {
+    $testo = html_entity_decode(strip_tags($comunicatoTrovato['testo'] ?? ''), ENT_QUOTES, 'UTF-8');
+    $testo = trim(preg_replace('/\s+/u', ' ', $comunicatoTrovato['testo_originale'] ?? $testo) ?? '');
+    $descrizioneMeta = preg_match('/\A(.{120})./us', $testo, $inizio) ? $inizio[1] . '…' : $testo;
+}
+if ($descrizioneMeta === '') {
+    $descrizioneMeta = 'Comunicato ufficiale diramato dalla presidenza del Raspu Team.';
+}
+$primaFoto = immaginiComunicato($comunicatoTrovato ?? [])[0] ?? null;
+$copertinaMeta = $primaFoto === null ? null : CARTELLA_IMMAGINI_COMUNICATI . $primaFoto;
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -149,16 +159,7 @@ $urlCorrente = "https://rasputeam.altervista.org/comunicato.php?id=" . $idRichie
     }
   </style>
 
-  <!-- TAG OPEN GRAPH DINAMICI PER ANTEPRIMA WHATSAPP -->
-  <meta property="og:title" content="<?php echo htmlspecialchars($titoloPagina); ?>" />
-  <meta property="og:description" content="<?php echo htmlspecialchars($descrizioneMeta); ?>" />
-  <meta property="og:image" content="https://rasputeam.altervista.org/img/stemma.jpg" />
-  <meta property="og:image:secure_url" content="https://rasputeam.altervista.org/img/stemma.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:url" content="<?php echo htmlspecialchars($urlCorrente); ?>" />
-  <meta property="og:type" content="website" />
+  <?php stampaAnteprimaCondivisione($titoloPagina, $descrizioneMeta, 'comunicato.php?id=' . $idRichiesto, $copertinaMeta, 'article'); ?>
 </head>
 <body>
 
