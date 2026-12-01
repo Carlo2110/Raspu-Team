@@ -32,16 +32,15 @@ function excelCaricatoCampionato(): string
     return $file['tmp_name'];
 }
 
-function chiaveNuovaStagioneCampionato($testo): string
+function giornataConRisultatiCampionato(array $partite): bool
 {
-    if (!is_string($testo) || !preg_match('/\A(\d{4})[\/-](\d{2}|\d{4})\z/', trim($testo), $anni)) {
-        throw new InvalidArgumentException('Indica la stagione nel formato 2027/28.');
+    foreach ($partite as $partita) {
+        if (isset($partita['gol_casa']) || isset($partita['gol_fuori'])
+            || isset($partita['punti_casa']) || isset($partita['punti_fuori'])) {
+            return true;
+        }
     }
-    $successivo = (int) $anni[1] + 1;
-    if (substr((string) $successivo, -strlen($anni[2])) !== $anni[2]) {
-        throw new InvalidArgumentException('Gli anni della stagione devono essere consecutivi.');
-    }
-    return $anni[1] . '-' . substr($anni[2], -2);
+    return false;
 }
 
 function versioneGiornataCampionato(array $partite): string
@@ -53,14 +52,19 @@ function punteggiManualiCampionato(array $partite): array
 {
     $casa = $_POST['punti_casa'] ?? null;
     $fuori = $_POST['punti_fuori'] ?? null;
-    if (!is_array($casa) || !is_array($fuori) || count($casa) !== count($partite) || count($fuori) !== count($partite)) {
+    if (!is_array($casa) || !is_array($fuori)
+        || array_keys($casa) !== array_keys($partite) || array_keys($fuori) !== array_keys($partite)) {
         throw new InvalidArgumentException('Riapri la giornata e inserisci i fantapunti dei due avversari.');
     }
-    $compilata = false;
+    $modificata = false;
     foreach ($partite as $indice => &$partita) {
         $valoreCasa = $casa[$indice] ?? null;
         $valoreFuori = $fuori[$indice] ?? null;
         if (is_string($valoreCasa) && is_string($valoreFuori) && trim($valoreCasa) === '' && trim($valoreFuori) === '') {
+            continue;
+        }
+        if ($valoreCasa === fantapuntiVisibiliCampionato($partita['punti_casa'])
+            && $valoreFuori === fantapuntiVisibiliCampionato($partita['punti_fuori'])) {
             continue;
         }
         $puntiCasa = fantapuntiCampionato($valoreCasa);
@@ -68,7 +72,6 @@ function punteggiManualiCampionato(array $partite): array
         if ($puntiCasa === null || $puntiFuori === null) {
             throw new InvalidArgumentException('Inserisci due fantapunti validi per ' . $partita['casa'] . ' – ' . $partita['fuori'] . '.');
         }
-        $compilata = true;
         if ($partita['gol_casa'] !== null && $partita['gol_fuori'] !== null
             && $partita['punti_casa'] !== null && (float) $partita['punti_casa'] === $puntiCasa
             && $partita['punti_fuori'] !== null && (float) $partita['punti_fuori'] === $puntiFuori) {
@@ -78,10 +81,11 @@ function punteggiManualiCampionato(array $partite): array
         $partita['punti_fuori'] = $puntiFuori;
         $partita['gol_casa'] = golDaFantapuntiCampionato($puntiCasa);
         $partita['gol_fuori'] = golDaFantapuntiCampionato($puntiFuori);
+        $modificata = true;
     }
     unset($partita);
-    if (!$compilata) {
-        throw new InvalidArgumentException('Inserisci i fantapunti di almeno una partita.');
+    if (!$modificata) {
+        throw new InvalidArgumentException('Inserisci o modifica i fantapunti di almeno una partita.');
     }
     return $partite;
 }
@@ -102,6 +106,11 @@ $archivio = caricaArchivioCampionato();
 $stagioni = $archivio['stagioni'] ?? [];
 $attiva = $archivio['stagione_corrente'] ?? '';
 $richiesta = $_SERVER['REQUEST_METHOD'] === 'POST' ? $_POST : $_GET;
+$sezione = $richiesta['sezione'] ?? '';
+if (!in_array($sezione, ['calcola', 'modifica'], true)) {
+    $sezione = '';
+}
+$inModifica = $sezione === 'modifica';
 $stagione = $richiesta['stagione'] ?? '';
 if (!is_string($stagione) || !isset($stagioni[$stagione])) {
     $stagione = isset($stagioni[$attiva]) ? $attiva : (string) array_key_first($stagioni);
@@ -113,21 +122,19 @@ if (!is_string($competizione) || !isset($competizioni[$competizione])) {
 }
 $giornate = $competizioni[$competizione]['giornate'] ?? [];
 ksort($giornate, SORT_NUMERIC);
+$giornateDisponibili = $sezione === '' ? $giornate : array_filter(
+    $giornate,
+    static fn (array $partite): bool => giornataConRisultatiCampionato($partite) === $inModifica
+);
 $giornata = $richiesta['giornata'] ?? '';
-if (!is_string($giornata) || !ctype_digit($giornata) || !isset($giornate[(int) $giornata])) {
-    $giornata = (int) array_key_last($giornate);
-    foreach ($giornate as $numero => $partite) {
-        if (array_filter($partite, static function (array $partita): bool {
-            return $partita['gol_casa'] === null || $partita['gol_fuori'] === null;
-        })) {
-            $giornata = (int) $numero;
-            break;
-        }
-    }
+if (!is_string($giornata) || !ctype_digit($giornata) || !isset($giornateDisponibili[(int) $giornata])) {
+    $giornata = $inModifica ? array_key_last($giornateDisponibili) : array_key_first($giornateDisponibili);
 }
 $giornata = (int) $giornata;
-$partiteCorrenti = $giornate[$giornata] ?? [];
-$selezione = ['stagione' => $stagione, 'competizione' => $competizione, 'giornata' => $giornata];
+$partiteCorrenti = $giornateDisponibili[$giornata] ?? [];
+$contesto = ['stagione' => $stagione, 'competizione' => $competizione];
+$selezione = $contesto + ['sezione' => $sezione, 'giornata' => $giornata];
+$urlMenu = 'admin_campionato.php?' . http_build_query($contesto);
 $urlAdmin = 'admin_campionato.php?' . http_build_query($selezione);
 $anteprima = null;
 $avviso = '';
@@ -140,6 +147,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         verificaCsrf();
         $azione = $_POST['azione'] ?? '';
         try {
+            if ($sezione === '' || ($_POST['stagione'] ?? null) !== $stagione
+                || ($_POST['competizione'] ?? null) !== $competizione) {
+                throw new InvalidArgumentException('Riapri Gestione campionato e seleziona la stagione e la competizione.');
+            }
             if ($azione === 'attiva_stagione') {
                 salvaArchivioCampionato(static function (array &$dati) use ($stagione): void {
                     if (!isset($dati['stagioni'][$stagione])) {
@@ -154,31 +165,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($azione === 'conferma' || $azione === 'annulla') {
                 $pendente = $_SESSION['campionato_anteprima'] ?? [];
                 $token = $_POST['anteprima'] ?? null;
-                if (!is_string($token) || !isset($pendente['token']) || !hash_equals($pendente['token'], $token)) {
+                if (!is_string($token) || !isset($pendente['token']) || !hash_equals($pendente['token'], $token)
+                    || ($pendente['sezione'] ?? null) !== $sezione) {
                     throw new InvalidArgumentException('Questa anteprima è scaduta. Prova di nuovo.');
                 }
                 if ($azione === 'annulla') {
                     unset($_SESSION['campionato_anteprima']);
                     header('Location: ' . $urlAdmin, true, 303);
-                    exit;
-                }
-                if ($pendente['tipo'] === 'stagione') {
-                    salvaArchivioCampionato(static function (array &$dati) use ($pendente): void {
-                        if (isset($dati['stagioni'][$pendente['stagione']])) {
-                            throw new InvalidArgumentException('Questa stagione esiste già.');
-                        }
-                        $dati['stagioni'][$pendente['stagione']] = [
-                            'nome' => str_replace('-', '/', $pendente['stagione']),
-                            'competizioni' => ['serie-a' => ['nome' => 'Serie A', 'giornate' => $pendente['giornate']]],
-                        ];
-                        if ($pendente['attiva'] || empty($dati['stagione_corrente'])) {
-                            $dati['stagione_corrente'] = $pendente['stagione'];
-                        }
-                    });
-                    unset($_SESSION['campionato_anteprima']);
-                    header('Location: admin_campionato.php?' . http_build_query([
-                        'stagione' => $pendente['stagione'], 'competizione' => 'serie-a',
-                    ]), true, 303);
                     exit;
                 }
                 salvaArchivioCampionato(static function (array &$dati) use ($pendente): void {
@@ -194,42 +187,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
 
-            if ($azione === 'nuova_stagione') {
-                $nuova = chiaveNuovaStagioneCampionato($_POST['nuova_stagione'] ?? null);
-                if (isset($stagioni[$nuova])) {
-                    throw new InvalidArgumentException('Questa stagione esiste già.');
+            $azzeraGiornata = $azione === 'azzera_giornata';
+            if ($azione === 'excel') {
+                $import = leggiExcelGiornataCampionato(excelCaricatoCampionato());
+                $giornataExcel = $import['giornata'];
+                if (!isset($giornate[$giornataExcel])) {
+                    throw new InvalidArgumentException('La giornata del file non è presente nella stagione selezionata.');
                 }
-                $turni = leggiExcelCalendarioCampionato(excelCaricatoCampionato());
-                $anteprima = [
-                    'tipo' => 'stagione', 'stagione' => $nuova, 'giornate' => $turni,
-                    'attiva' => isset($_POST['imposta_corrente']),
-                ];
-            } elseif ($azione === 'excel' || $azione === 'manuale') {
-                if ($azione === 'excel') {
-                    $import = leggiExcelGiornataCampionato(excelCaricatoCampionato());
-                    $giornata = $import['giornata'];
-                    $partiteCorrenti = $giornate[$giornata] ?? [];
-                    if (!$partiteCorrenti) {
-                        throw new InvalidArgumentException('La giornata del file non è presente nella stagione selezionata.');
+                if (!isset($giornateDisponibili[$giornataExcel])) {
+                    throw new InvalidArgumentException($inModifica
+                        ? 'La giornata del file è da calcolare. Apri Calcola giornata per importarla.'
+                        : 'La giornata del file ha già risultati. Apri Modifica giornata per correggerla.');
+                }
+                $partiteNuove = verificaPartiteCampionato($giornateDisponibili[$giornataExcel], $import['partite']);
+                $giornata = $giornataExcel;
+                $partiteCorrenti = $giornateDisponibili[$giornata];
+            } elseif ($azione === 'manuale' || ($azzeraGiornata && $inModifica)) {
+                $versione = $_POST['versione_giornata'] ?? null;
+                if (!$partiteCorrenti || ($_POST['giornata'] ?? null) !== (string) $giornata
+                    || !is_string($versione) || $versione !== versioneGiornataCampionato($partiteCorrenti)) {
+                    throw new InvalidArgumentException('La giornata è stata aggiornata. Controlla i risultati correnti.');
+                }
+                if ($azzeraGiornata) {
+                    $partiteNuove = $partiteCorrenti;
+                    foreach ($partiteNuove as &$partita) {
+                        $partita['gol_casa'] = null;
+                        $partita['gol_fuori'] = null;
+                        $partita['punti_casa'] = null;
+                        $partita['punti_fuori'] = null;
                     }
-                    $partiteNuove = verificaPartiteCampionato($partiteCorrenti, $import['partite']);
+                    unset($partita);
                 } else {
-                    $versione = $_POST['versione_giornata'] ?? null;
-                    if (!$partiteCorrenti || !is_string($versione) || $versione !== versioneGiornataCampionato($partiteCorrenti)) {
-                        throw new InvalidArgumentException('La giornata è stata aggiornata. Controlla i risultati correnti.');
-                    }
                     $partiteNuove = punteggiManualiCampionato($partiteCorrenti);
                 }
-                $anteprima = [
-                    'tipo' => 'giornata', 'stagione' => $stagione, 'competizione' => $competizione,
-                    'giornata' => $giornata, 'versione' => versioneGiornataCampionato($partiteCorrenti),
-                    'partite' => $partiteNuove,
-                ];
-                $selezione['giornata'] = $giornata;
             } else {
                 throw new InvalidArgumentException('Operazione non disponibile.');
             }
-            $anteprima['token'] = bin2hex(random_bytes(16));
+            $selezione['giornata'] = $giornata;
+            $anteprima = $selezione + [
+                'versione' => versioneGiornataCampionato($partiteCorrenti),
+                'partite' => $partiteNuove, 'azzera' => $azzeraGiornata,
+                'token' => bin2hex(random_bytes(16)),
+            ];
             $_SESSION['campionato_anteprima'] = $anteprima;
         } catch (InvalidArgumentException $errore) {
             http_response_code(400);
@@ -242,7 +241,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$urlCalendario = 'calendario.php?' . http_build_query($selezione);
+$urlCalendario = 'calendario.php?' . http_build_query($contesto + ['giornata' => $giornata]);
 
 function campiSelezioneAdminCampionato(array $selezione): void
 {
@@ -269,8 +268,17 @@ function campiSelezioneAdminCampionato(array $selezione): void
     .admin-campionato label { font-weight: bold; color: var(--amaranto); }
     .admin-campionato input:not([type=hidden]):not([type=checkbox]),
     .admin-campionato select { min-width: 0; max-width: 100%; padding: 8px; border: 1px solid var(--amaranto); border-radius: 4px; background: var(--bg-pergamena); color: inherit; }
-    .admin-campionato button { padding: 8px 12px; border: 1px solid var(--oro); border-radius: 4px; color: var(--oro); background: var(--amaranto); font-weight: bold; cursor: pointer; }
-    .admin-campionato button:hover { background: var(--amaranto-scuro); }
+    .admin-campionato .filtri-giornata { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+    .admin-campionato .filtri-giornata h3 { margin: 0; }
+    .admin-campionato .selezione-giornata { gap: 10px 16px; }
+    .admin-campionato .selezione-giornata .campo { flex: 1 1 auto; min-width: 0; font-size: 0.875rem; }
+    .admin-campionato .selezione-giornata select { min-height: 44px; padding: 8px 12px; border-radius: 6px; color: var(--amaranto); font: inherit; font-weight: normal; cursor: pointer; }
+    .admin-campionato .selezione-giornata select:hover { border-color: var(--amaranto-scuro); }
+    .admin-campionato .selezione-giornata select:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+    .admin-campionato button,
+    .admin-campionato .opzione { padding: 8px 12px; border: 1px solid var(--oro); border-radius: 4px; color: var(--oro); background: var(--amaranto); font-weight: bold; text-decoration: none; cursor: pointer; }
+    .admin-campionato button:hover,
+    .admin-campionato .opzione:hover { background: var(--amaranto-scuro); }
     .admin-campionato .secondario { border-color: var(--amaranto); background: var(--bg-pergamena); color: var(--amaranto); }
     .admin-campionato .secondario:hover { background: var(--bg-card); }
     .admin-campionato .gruppo-righe { display: grid; gap: 8px; margin-bottom: 12px; }
@@ -284,6 +292,8 @@ function campiSelezioneAdminCampionato(array $selezione): void
     @media (max-width: 580px) {
       .admin-campionato .pannello { padding: 10px; }
       .admin-campionato .riga-partita { gap: 5px; }
+      .admin-campionato .selezione-giornata { width: 100%; }
+      .admin-campionato .selezione-giornata .campo { flex-basis: 110px; }
     }
   </style>
 </head>
@@ -291,77 +301,100 @@ function campiSelezioneAdminCampionato(array $selezione): void
   <?php include __DIR__ . '/header.php'; ?>
   <main class="container admin-campionato">
     <h2>Gestione campionato</h2>
-    <div><a class="read-more" href="<?= testoAdminCampionato($urlCalendario) ?>">Torna al calendario</a></div>
+    <div><a class="read-more" href="<?= testoAdminCampionato($sezione === '' ? $urlCalendario : $urlMenu) ?>"><?= $sezione === '' ? 'Torna al calendario' : 'Torna a Gestione campionato' ?></a></div>
     <?php if ($avviso !== ''): ?>
       <p class="card-sidebar" role="alert"><?= testoAdminCampionato($avviso) ?></p>
     <?php endif; ?>
 
-    <?php if ($anteprima): ?>
+    <?php if ($sezione === ''): ?>
+      <div class="azioni">
+        <a class="opzione" href="<?= testoAdminCampionato($urlMenu) ?>&amp;sezione=modifica">Modifica giornata</a>
+        <a class="opzione" href="<?= testoAdminCampionato($urlMenu) ?>&amp;sezione=calcola">Calcola giornata</a>
+      </div>
+    <?php elseif ($anteprima): ?>
       <section class="card-sidebar pannello">
-        <?php if ($anteprima['tipo'] === 'stagione'): ?>
-          <h3>Nuova stagione <?= testoAdminCampionato(str_replace('-', '/', $anteprima['stagione'])) ?></h3>
-          <p class="guida"><?= count($anteprima['giornate']) ?> giornate in calendario, <?= array_sum(array_map('count', $anteprima['giornate'])) ?> partite.</p>
-          <?php if ($anteprima['attiva']): ?>
-            <p class="guida">La nuova stagione sarà impostata come corrente.</p>
-          <?php endif; ?>
-        <?php else: ?>
-          <h3>Conferma risultati della <?= $giornata ?>ª giornata</h3>
-          <p class="guida"><?= testoAdminCampionato($stagioni[$stagione]['nome']) ?> · <?= testoAdminCampionato($competizioni[$competizione]['nome']) ?></p>
-          <div class="gruppo-righe">
-            <?php foreach ($anteprima['partite'] as $indice => $partita): ?>
-              <?php $prec = $partiteCorrenti[$indice]; ?>
-              <div class="riga-partita">
-                <p><?= testoAdminCampionato($partita['casa']) ?><br><small><?= testoAdminCampionato(fantapuntiVisibiliCampionato($partita['punti_casa'])) ?></small></p>
+        <h3><?= $anteprima['azzera'] ? 'Azzera risultati' : 'Conferma risultati' ?> della <?= $giornata ?>ª giornata</h3>
+        <p class="guida"><?= testoAdminCampionato($stagioni[$stagione]['nome']) ?> · <?= testoAdminCampionato($competizioni[$competizione]['nome']) ?></p>
+        <?php if ($anteprima['azzera']): ?>
+          <p class="guida">Verranno rimossi tutti i gol e i fantapunti della giornata. Le partite resteranno in calendario e potrai ricalcolarle da Calcola giornata.</p>
+        <?php endif; ?>
+        <div class="gruppo-righe">
+          <?php foreach ($anteprima['partite'] as $indice => $partita): ?>
+            <?php
+            $prec = $partiteCorrenti[$indice];
+            $risultato = risultatoAdminCampionato($partita);
+            $risultatoPrima = risultatoAdminCampionato($prec);
+            ?>
+            <div class="riga-partita">
+              <?php foreach (['casa', 'fuori'] as $lato): ?>
+                <?php
+                $punti = fantapuntiVisibiliCampionato($partita['punti_' . $lato]);
+                $puntiPrima = fantapuntiVisibiliCampionato($prec['punti_' . $lato]);
+                ?>
                 <p>
-                  <?= testoAdminCampionato(risultatoAdminCampionato($partita)) ?>
-                  <?php if (risultatoAdminCampionato($prec) !== '–' && risultatoAdminCampionato($prec) !== risultatoAdminCampionato($partita)): ?>
-                    <br><small>Prima <?= testoAdminCampionato(risultatoAdminCampionato($prec)) ?></small>
+                  <?= testoAdminCampionato($partita[$lato]) ?>
+                  <br><small><?= testoAdminCampionato($punti) ?></small>
+                  <?php if ($puntiPrima !== '' && $puntiPrima !== $punti): ?>
+                    <br><small>Prima <?= testoAdminCampionato($puntiPrima) ?></small>
                   <?php endif; ?>
                 </p>
-                <p><?= testoAdminCampionato($partita['fuori']) ?><br><small><?= testoAdminCampionato(fantapuntiVisibiliCampionato($partita['punti_fuori'])) ?></small></p>
-              </div>
-            <?php endforeach; ?>
-          </div>
-        <?php endif; ?>
+                <?php if ($lato === 'casa'): ?>
+                  <p>
+                    <?= testoAdminCampionato($risultato) ?>
+                    <?php if ($risultatoPrima !== '–' && $risultatoPrima !== $risultato): ?>
+                      <br><small>Prima <?= testoAdminCampionato($risultatoPrima) ?></small>
+                    <?php endif; ?>
+                  </p>
+                <?php endif; ?>
+              <?php endforeach; ?>
+            </div>
+          <?php endforeach; ?>
+        </div>
         <form method="post" class="azioni">
           <?= csrfCampo() ?>
           <?php campiSelezioneAdminCampionato($selezione); ?>
           <input type="hidden" name="anteprima" value="<?= testoAdminCampionato($anteprima['token']) ?>">
-          <button type="submit" name="azione" value="conferma"><?= $anteprima['tipo'] === 'stagione' ? 'Crea stagione' : 'Conferma risultati' ?></button>
+          <button type="submit" name="azione" value="conferma"><?= $anteprima['azzera'] ? 'Conferma azzeramento' : 'Conferma risultati' ?></button>
           <button type="submit" name="azione" value="annulla" class="secondario">Annulla</button>
         </form>
       </section>
     <?php else: ?>
       <?php if ($giornate): ?>
         <section class="card-sidebar pannello">
-          <form method="get" class="azioni">
-            <label class="campo">Stagione
-              <select name="stagione">
-                <?php foreach ($stagioni as $id => $datiStagione): ?>
-                  <option value="<?= testoAdminCampionato($id) ?>"<?= $id === $stagione ? ' selected' : '' ?>><?= testoAdminCampionato($datiStagione['nome']) ?><?= $id === $attiva ? ' · Corrente' : '' ?></option>
-                <?php endforeach; ?>
-              </select>
-            </label>
-            <?php if (count($competizioni) > 1): ?>
-              <label class="campo">Competizione
-                <select name="competizione">
-                  <?php foreach ($competizioni as $id => $datiCompetizione): ?>
-                    <option value="<?= testoAdminCampionato($id) ?>"<?= $id === $competizione ? ' selected' : '' ?>><?= testoAdminCampionato($datiCompetizione['nome']) ?></option>
+          <div class="filtri-giornata">
+            <h3><?= $inModifica ? 'Modifica giornata' : 'Calcola giornata' ?></h3>
+            <form method="get" class="azioni selezione-giornata">
+              <input type="hidden" name="sezione" value="<?= testoAdminCampionato($sezione) ?>">
+              <label class="campo">Stagione
+                <select name="stagione" onchange="this.form.requestSubmit()">
+                  <?php foreach ($stagioni as $id => $datiStagione): ?>
+                    <option value="<?= testoAdminCampionato($id) ?>"<?= $id === $stagione ? ' selected' : '' ?>><?= testoAdminCampionato($datiStagione['nome']) ?><?= $id === $attiva ? ' · Corrente' : '' ?></option>
                   <?php endforeach; ?>
                 </select>
               </label>
-            <?php else: ?>
-              <input type="hidden" name="competizione" value="<?= testoAdminCampionato($competizione) ?>">
-            <?php endif; ?>
-            <label class="campo">Giornata
-              <select name="giornata">
-                <?php foreach ($giornate as $numero => $incontri): ?>
-                  <option value="<?= (int) $numero ?>"<?= (int) $numero === $giornata ? ' selected' : '' ?>><?= (int) $numero ?>ª</option>
-                <?php endforeach; ?>
-              </select>
-            </label>
-            <button type="submit">Mostra</button>
-          </form>
+              <?php if (count($competizioni) > 1): ?>
+                <label class="campo">Competizione
+                  <select name="competizione" onchange="this.form.requestSubmit()">
+                    <?php foreach ($competizioni as $id => $datiCompetizione): ?>
+                      <option value="<?= testoAdminCampionato($id) ?>"<?= $id === $competizione ? ' selected' : '' ?>><?= testoAdminCampionato($datiCompetizione['nome']) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                </label>
+              <?php else: ?>
+                <input type="hidden" name="competizione" value="<?= testoAdminCampionato($competizione) ?>">
+              <?php endif; ?>
+              <?php if ($giornateDisponibili): ?>
+                <label class="campo">Giornata
+                  <select name="giornata" onchange="this.form.requestSubmit()">
+                    <?php foreach ($giornateDisponibili as $numero => $incontri): ?>
+                      <option value="<?= (int) $numero ?>"<?= (int) $numero === $giornata ? ' selected' : '' ?>><?= (int) $numero ?>ª</option>
+                    <?php endforeach; ?>
+                  </select>
+                </label>
+              <?php endif; ?>
+              <noscript><button type="submit">Applica selezione</button></noscript>
+            </form>
+          </div>
           <?php if ($stagione !== $attiva): ?>
             <form method="post" class="sezione-stagione">
               <?= csrfCampo() ?>
@@ -370,9 +403,11 @@ function campiSelezioneAdminCampionato(array $selezione): void
             </form>
           <?php endif; ?>
         </section>
+      <?php endif; ?>
 
+      <?php if ($partiteCorrenti): ?>
         <section class="card-sidebar pannello">
-          <h3>Importa risultati da Excel</h3>
+          <h3><?= $inModifica ? 'Sostituisci risultati da Excel' : 'Importa risultati da Excel' ?></h3>
           <p class="guida">Carica l’export «Formazioni» di Leghe Fantacalcio. La giornata viene riconosciuta dal file.</p>
           <form method="post" enctype="multipart/form-data" class="azioni">
             <?= csrfCampo() ?>
@@ -385,7 +420,7 @@ function campiSelezioneAdminCampionato(array $selezione): void
         </section>
 
         <section class="card-sidebar pannello">
-          <h3>Inserisci fantapunti · <?= $giornata ?>ª giornata</h3>
+          <h3><?= $inModifica ? 'Modifica fantapunti' : 'Inserisci fantapunti' ?> · <?= $giornata ?>ª giornata</h3>
           <p class="guida">Inserisci i due totali per ogni partita da aggiornare. Le soglie dei gol partono da 66 e aumentano di 6.</p>
           <form method="post" id="fantapunti-campionato">
             <?= csrfCampo() ?>
@@ -404,26 +439,17 @@ function campiSelezioneAdminCampionato(array $selezione): void
                 </div>
               <?php endforeach; ?>
             </div>
-            <button type="submit" name="azione" value="manuale">Controlla risultati</button>
+            <div class="azioni">
+              <button type="submit" name="azione" value="manuale"><?= $inModifica ? 'Controlla modifiche' : 'Controlla risultati' ?></button>
+              <?php if ($inModifica): ?>
+                <button type="submit" name="azione" value="azzera_giornata" class="secondario">Azzera risultati della giornata</button>
+              <?php endif; ?>
+            </div>
           </form>
         </section>
+      <?php else: ?>
+        <p class="guida"><?= $inModifica ? 'Non ci sono giornate con risultati da modificare.' : 'Non ci sono giornate da calcolare.' ?></p>
       <?php endif; ?>
-
-      <section class="card-sidebar pannello">
-        <h3>Nuova stagione</h3>
-        <form method="post" enctype="multipart/form-data" class="azioni">
-          <?= csrfCampo() ?>
-          <?php campiSelezioneAdminCampionato($selezione); ?>
-          <label class="campo">Stagione
-            <input type="text" name="nuova_stagione" placeholder="2027/28" maxlength="9" required>
-          </label>
-          <label class="campo">Calendario completo (.xlsx)
-            <input type="file" name="excel" accept=".xlsx" required>
-          </label>
-          <label><input type="checkbox" name="imposta_corrente" value="1"> Imposta come corrente</label>
-          <button type="submit" name="azione" value="nuova_stagione">Controlla calendario</button>
-        </form>
-      </section>
     <?php endif; ?>
   </main>
   <script>
