@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/campionato_dati.php';
+require_once __DIR__ . '/dati_pagina.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -66,6 +67,21 @@ $calendario = $vistaCampionato === 'calendario';
 $pagina = $calendario ? 'calendario.php' : 'classifica.php';
 $titoloPagina = $calendario ? 'Calendario' : 'Classifica';
 $selezione = ['stagione' => $stagione, 'competizione' => $competizione];
+$contestoMeta = trim(($competizioni[$competizione]['nome'] ?? '') . ' ' . ($stagioni[$stagione]['nome'] ?? ''));
+$titoloMeta = trim($titoloPagina . ' ' . $contestoMeta);
+$parametriMeta = $selezione;
+if ($calendario && $giornata > 0) {
+    $titoloMeta .= ' · ' . $giornata . 'ª giornata';
+    $descrizioneMeta = 'Incontri e risultati della ' . $giornata . 'ª giornata di ' . $contestoMeta . '.';
+    $parametriMeta['giornata'] = $giornata;
+} elseif (!$calendario && $ultimaGiornataConRisultati !== null) {
+    $descrizioneMeta = 'Classifica di ' . $contestoMeta . ' aggiornata alla ' . $ultimaGiornataConRisultati . 'ª giornata, con punti, gol e fantapunti.';
+} else {
+    $descrizioneMeta = $titoloMeta . ' sul sito ufficiale del Raspu Team.';
+}
+$titoloMeta .= ' - Raspu Team';
+$queryMeta = http_build_query(array_filter($parametriMeta));
+$paginaMeta = $queryMeta === '' ? $pagina : $pagina . '?' . $queryMeta;
 $querySelezione = testoCampionato(http_build_query($selezione));
 $posizioneGiornata = array_search($giornata, $numeriGiornate, true);
 $precedente = $posizioneGiornata !== false && $posizioneGiornata > 0 ? $numeriGiornate[$posizioneGiornata - 1] : null;
@@ -77,6 +93,7 @@ $successiva = $posizioneGiornata !== false ? ($numeriGiornate[$posizioneGiornata
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= $titoloPagina ?> - Raspu Team</title>
+  <?php stampaAnteprimaCondivisione($titoloMeta, $descrizioneMeta, $paginaMeta); ?>
   <link rel="icon" type="image/png" href="img/stemma.png">
   <link rel="apple-touch-icon" href="img/stemma.png">
   <link rel="stylesheet" href="style.css">
