@@ -1,1307 +1,1307 @@
 {
-  "stagione_corrente": "2026-27",
-  "stagioni": {
-    "2026-27": {
-      "nome": "2026/27",
-      "competizioni": {
-        "serie-a": {
-          "nome": "Serie A",
-          "giornate": {
-            "1": [
-              {
-                "casa": "Raspu Team",
-                "fuori": "Lecce Bombo",
-                "gol_casa": 3,
-                "gol_fuori": 2,
-                "punti_casa": 78.5,
-                "punti_fuori": 74.5
-              },
-              {
-                "casa": "KDA Commando",
-                "fuori": "LSB",
-                "gol_casa": 0,
-                "gol_fuori": 3,
-                "punti_casa": 63.0,
-                "punti_fuori": 79.5
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "One Pisa",
-                "gol_casa": 1,
-                "gol_fuori": 1,
-                "punti_casa": 70.5,
-                "punti_fuori": 71.5
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "Nu Genoa",
-                "gol_casa": 1,
-                "gol_fuori": 2,
-                "punti_casa": 70.0,
-                "punti_fuori": 76.5
-              }
-            ],
-            "2": [
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "Real Madrink",
-                "gol_casa": 1,
-                "gol_fuori": 0,
-                "punti_casa": 67.0,
-                "punti_fuori": 64.0
-              },
-              {
-                "casa": "Nu Genoa",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": 1,
-                "gol_fuori": 3,
-                "punti_casa": 68.5,
-                "punti_fuori": 79.0
-              },
-              {
-                "casa": "One Pisa",
-                "fuori": "KDA Commando",
-                "gol_casa": 0,
-                "gol_fuori": 1,
-                "punti_casa": 65.0,
-                "punti_fuori": 67.5
-              },
-              {
-                "casa": "LSB",
-                "fuori": "Raspu Team",
-                "gol_casa": 4,
-                "gol_fuori": 3,
-                "punti_casa": 84.0,
-                "punti_fuori": 82.0
-              }
-            ],
-            "3": [
-              {
-                "casa": "KDA Commando",
-                "fuori": "Nu Genoa",
-                "gol_casa": 1,
-                "gol_fuori": 3,
-                "punti_casa": 68.5,
-                "punti_fuori": 80.5
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "Lecce Bombo",
-                "gol_casa": 1,
-                "gol_fuori": 1,
-                "punti_casa": 70.5,
-                "punti_fuori": 70.0
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "Raspu Team",
-                "gol_casa": 3,
-                "gol_fuori": 3,
-                "punti_casa": 81.5,
-                "punti_fuori": 81.5
-              },
-              {
-                "casa": "One Pisa",
-                "fuori": "LSB",
-                "gol_casa": 3,
-                "gol_fuori": 1,
-                "punti_casa": 80.5,
-                "punti_fuori": 70.0
-              }
-            ],
-            "4": [
-              {
-                "casa": "Raspu Team",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": 2,
-                "gol_fuori": 1,
-                "punti_casa": 72.5,
-                "punti_fuori": 67.0
-              },
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "KDA Commando",
-                "gol_casa": 1,
-                "gol_fuori": 2,
-                "punti_casa": 69.0,
-                "punti_fuori": 76.0
-              },
-              {
-                "casa": "Nu Genoa",
-                "fuori": "One Pisa",
-                "gol_casa": 2,
-                "gol_fuori": 5,
-                "punti_casa": 72.0,
-                "punti_fuori": 91.0
-              },
-              {
-                "casa": "LSB",
-                "fuori": "Real Madrink",
-                "gol_casa": 1,
-                "gol_fuori": 1,
-                "punti_casa": 71.5,
-                "punti_fuori": 70.0
-              }
-            ],
-            "5": [
-              {
-                "casa": "KDA Commando",
-                "fuori": "Raspu Team",
-                "gol_casa": 1,
-                "gol_fuori": 1,
-                "punti_casa": 66.5,
-                "punti_fuori": 68.5
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "Real Madrink",
-                "gol_casa": 0,
-                "gol_fuori": 2,
-                "punti_casa": 64.0,
-                "punti_fuori": 73.5
-              },
-              {
-                "casa": "Nu Genoa",
-                "fuori": "LSB",
-                "gol_casa": 2,
-                "gol_fuori": 2,
-                "punti_casa": 75.5,
-                "punti_fuori": 75.5
-              },
-              {
-                "casa": "One Pisa",
-                "fuori": "Lecce Bombo",
-                "gol_casa": 6,
-                "gol_fuori": 1,
-                "punti_casa": 96.0,
-                "punti_fuori": 68.5
-              }
-            ],
-            "6": [
-              {
-                "casa": "Raspu Team",
-                "fuori": "One Pisa",
-                "gol_casa": 1,
-                "gol_fuori": 2,
-                "punti_casa": 70.0,
-                "punti_fuori": 73.0
-              },
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "Nu Genoa",
-                "gol_casa": 3,
-                "gol_fuori": 0,
-                "punti_casa": 81.0,
-                "punti_fuori": 65.0
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "LSB",
-                "gol_casa": 3,
-                "gol_fuori": 0,
-                "punti_casa": 82.0,
-                "punti_fuori": 58.0
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "KDA Commando",
-                "gol_casa": 0,
-                "gol_fuori": 2,
-                "punti_casa": 65.5,
-                "punti_fuori": 72.5
-              }
-            ],
-            "7": [
-              {
-                "casa": "KDA Commando",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": 0,
-                "gol_fuori": 0,
-                "punti_casa": 65.5,
-                "punti_fuori": 56.5
-              },
-              {
-                "casa": "Nu Genoa",
-                "fuori": "Raspu Team",
-                "gol_casa": 3,
-                "gol_fuori": 5,
-                "punti_casa": 83.5,
-                "punti_fuori": 91.0
-              },
-              {
-                "casa": "One Pisa",
-                "fuori": "Real Madrink",
-                "gol_casa": 2,
-                "gol_fuori": 3,
-                "punti_casa": 75.5,
-                "punti_fuori": 78.0
-              },
-              {
-                "casa": "LSB",
-                "fuori": "Lecce Bombo",
-                "gol_casa": 0,
-                "gol_fuori": 3,
-                "punti_casa": 0.0,
-                "punti_fuori": 78.0
-              }
-            ],
-            "8": [
-              {
-                "casa": "Raspu Team",
-                "fuori": "Real Madrink",
-                "gol_casa": 1,
-                "gol_fuori": 4,
-                "punti_casa": 70.0,
-                "punti_fuori": 85.5
-              },
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": 3,
-                "gol_fuori": 2,
-                "punti_casa": 82.5,
-                "punti_fuori": 72.0
-              },
-              {
-                "casa": "One Pisa",
-                "fuori": "Nu Genoa",
-                "gol_casa": 2,
-                "gol_fuori": 3,
-                "punti_casa": 76.5,
-                "punti_fuori": 78.0
-              },
-              {
-                "casa": "LSB",
-                "fuori": "KDA Commando",
-                "gol_casa": 2,
-                "gol_fuori": 2,
-                "punti_casa": 73.0,
-                "punti_fuori": 74.5
-              }
-            ],
-            "9": [
-              {
-                "casa": "KDA Commando",
-                "fuori": "One Pisa",
-                "gol_casa": 0,
-                "gol_fuori": 3,
-                "punti_casa": 65.5,
-                "punti_fuori": 78.0
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "Raspu Team",
-                "gol_casa": 2,
-                "gol_fuori": 3,
-                "punti_casa": 76.0,
-                "punti_fuori": 80.0
-              },
-              {
-                "casa": "Nu Genoa",
-                "fuori": "Lecce Bombo",
-                "gol_casa": 3,
-                "gol_fuori": 1,
-                "punti_casa": 78.5,
-                "punti_fuori": 66.0
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "LSB",
-                "gol_casa": 3,
-                "gol_fuori": 3,
-                "punti_casa": 81.5,
-                "punti_fuori": 78.0
-              }
-            ],
-            "10": [
-              {
-                "casa": "Raspu Team",
-                "fuori": "Nu Genoa",
-                "gol_casa": 2,
-                "gol_fuori": 2,
-                "punti_casa": 72.5,
-                "punti_fuori": 73.5
-              },
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "One Pisa",
-                "gol_casa": 1,
-                "gol_fuori": 3,
-                "punti_casa": 68.5,
-                "punti_fuori": 82.5
-              },
-              {
-                "casa": "KDA Commando",
-                "fuori": "Real Madrink",
-                "gol_casa": 3,
-                "gol_fuori": 1,
-                "punti_casa": 78.0,
-                "punti_fuori": 69.5
-              },
-              {
-                "casa": "LSB",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": 4,
-                "gol_fuori": 0,
-                "punti_casa": 86.5,
-                "punti_fuori": 65.5
-              }
-            ],
-            "11": [
-              {
-                "casa": "One Pisa",
-                "fuori": "Raspu Team",
-                "gol_casa": 1,
-                "gol_fuori": 1,
-                "punti_casa": 71.0,
-                "punti_fuori": 68.5
-              },
-              {
-                "casa": "Nu Genoa",
-                "fuori": "KDA Commando",
-                "gol_casa": 2,
-                "gol_fuori": 2,
-                "punti_casa": 74.0,
-                "punti_fuori": 75.5
-              },
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "LSB",
-                "gol_casa": 2,
-                "gol_fuori": 2,
-                "punti_casa": 77.0,
-                "punti_fuori": 75.5
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": 0,
-                "gol_fuori": 1,
-                "punti_casa": 64.5,
-                "punti_fuori": 68.5
-              }
-            ],
-            "12": [
-              {
-                "casa": "Raspu Team",
-                "fuori": "KDA Commando",
-                "gol_casa": 3,
-                "gol_fuori": 3,
-                "punti_casa": 82.0,
-                "punti_fuori": 83.5
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "Lecce Bombo",
-                "gol_casa": 2,
-                "gol_fuori": 4,
-                "punti_casa": 77.0,
-                "punti_fuori": 84.5
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "Nu Genoa",
-                "gol_casa": 1,
-                "gol_fuori": 3,
-                "punti_casa": 68.5,
-                "punti_fuori": 80.0
-              },
-              {
-                "casa": "LSB",
-                "fuori": "One Pisa",
-                "gol_casa": 7,
-                "gol_fuori": 1,
-                "punti_casa": 103.0,
-                "punti_fuori": 69.5
-              }
-            ],
-            "13": [
-              {
-                "casa": "Raspu Team",
-                "fuori": "LSB",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "KDA Commando",
-                "fuori": "Lecce Bombo",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Nu Genoa",
-                "fuori": "Real Madrink",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "One Pisa",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "14": [
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "Raspu Team",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "KDA Commando",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "One Pisa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "LSB",
-                "fuori": "Nu Genoa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "15": [
-              {
-                "casa": "Nu Genoa",
-                "fuori": "KDA Commando",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "One Pisa",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Raspu Team",
-                "fuori": "LSB",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "Lecce Bombo",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "16": [
-              {
-                "casa": "KDA Commando",
-                "fuori": "Real Madrink",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "Raspu Team",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "LSB",
-                "fuori": "One Pisa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "Nu Genoa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "17": [
-              {
-                "casa": "One Pisa",
-                "fuori": "Lecce Bombo",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Raspu Team",
-                "fuori": "KDA Commando",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "Nu Genoa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "LSB",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "18": [
-              {
-                "casa": "Nu Genoa",
-                "fuori": "Raspu Team",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "KDA Commando",
-                "fuori": "One Pisa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "LSB",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "Real Madrink",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "19": [
-              {
-                "casa": "One Pisa",
-                "fuori": "Nu Genoa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Raspu Team",
-                "fuori": "Real Madrink",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "LSB",
-                "fuori": "KDA Commando",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "20": [
-              {
-                "casa": "Nu Genoa",
-                "fuori": "LSB",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "KDA Commando",
-                "fuori": "Lecce Bombo",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Raspu Team",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "One Pisa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "21": [
-              {
-                "casa": "One Pisa",
-                "fuori": "Raspu Team",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "Nu Genoa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "LSB",
-                "fuori": "Real Madrink",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "KDA Commando",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "22": [
-              {
-                "casa": "Nu Genoa",
-                "fuori": "Real Madrink",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "KDA Commando",
-                "fuori": "Raspu Team",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "LSB",
-                "fuori": "Lecce Bombo",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "One Pisa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "23": [
-              {
-                "casa": "One Pisa",
-                "fuori": "LSB",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Raspu Team",
-                "fuori": "Nu Genoa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "KDA Commando",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "24": [
-              {
-                "casa": "Nu Genoa",
-                "fuori": "Lecce Bombo",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "KDA Commando",
-                "fuori": "LSB",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "One Pisa",
-                "fuori": "Real Madrink",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "Raspu Team",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "25": [
-              {
-                "casa": "LSB",
-                "fuori": "Nu Genoa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "One Pisa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "KDA Commando",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "Raspu Team",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "26": [
-              {
-                "casa": "Nu Genoa",
-                "fuori": "One Pisa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "KDA Commando",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Raspu Team",
-                "fuori": "Lecce Bombo",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "LSB",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "27": [
-              {
-                "casa": "Nu Genoa",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "One Pisa",
-                "fuori": "KDA Commando",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "Real Madrink",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "LSB",
-                "fuori": "Raspu Team",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "28": [
-              {
-                "casa": "KDA Commando",
-                "fuori": "Nu Genoa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Raspu Team",
-                "fuori": "One Pisa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "LSB",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "Lecce Bombo",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "29": [
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "KDA Commando",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "LSB",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "Raspu Team",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "One Pisa",
-                "fuori": "Nu Genoa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "30": [
-              {
-                "casa": "KDA Commando",
-                "fuori": "One Pisa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Nu Genoa",
-                "fuori": "Real Madrink",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Raspu Team",
-                "fuori": "LSB",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "Lecce Bombo",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "31": [
-              {
-                "casa": "LSB",
-                "fuori": "Nu Genoa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "KDA Commando",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "One Pisa",
-                "fuori": "Lecce Bombo",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Raspu Team",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "32": [
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "Real Madrink",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "KDA Commando",
-                "fuori": "LSB",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Nu Genoa",
-                "fuori": "Raspu Team",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "One Pisa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "33": [
-              {
-                "casa": "LSB",
-                "fuori": "Lecce Bombo",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "One Pisa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Nu Genoa",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Raspu Team",
-                "fuori": "KDA Commando",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "34": [
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "Raspu Team",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "KDA Commando",
-                "fuori": "Nu Genoa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "One Pisa",
-                "fuori": "LSB",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "35": [
-              {
-                "casa": "LSB",
-                "fuori": "Real Madrink",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Nu Genoa",
-                "fuori": "Lecce Bombo",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Raspu Team",
-                "fuori": "One Pisa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "KDA Commando",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "36": [
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "One Pisa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "KDA Commando",
-                "fuori": "Real Madrink",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Raspu Team",
-                "fuori": "Nu Genoa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "LSB",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "37": [
-              {
-                "casa": "LSB",
-                "fuori": "Raspu Team",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Real Madrink",
-                "fuori": "Lecce Bombo",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "Nu Genoa",
-                "fuori": "KDA Commando",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "One Pisa",
-                "fuori": "VIRTUAL PONTE",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ],
-            "38": [
-              {
-                "casa": "Lecce Bombo",
-                "fuori": "Nu Genoa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "KDA Commando",
-                "fuori": "Raspu Team",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "LSB",
-                "fuori": "One Pisa",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              },
-              {
-                "casa": "VIRTUAL PONTE",
-                "fuori": "Real Madrink",
-                "gol_casa": null,
-                "gol_fuori": null,
-                "punti_casa": null,
-                "punti_fuori": null
-              }
-            ]
-          }
+    "stagione_corrente": "2026-27",
+    "stagioni": {
+        "2026-27": {
+            "nome": "2026\/27",
+            "competizioni": {
+                "serie-a": {
+                    "nome": "Serie A",
+                    "giornate": {
+                        "1": [
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": 3,
+                                "gol_fuori": 2,
+                                "punti_casa": 78.5,
+                                "punti_fuori": 74.5
+                            },
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "LSB",
+                                "gol_casa": 0,
+                                "gol_fuori": 3,
+                                "punti_casa": 63,
+                                "punti_fuori": 79.5
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "One Pisa",
+                                "gol_casa": 1,
+                                "gol_fuori": 1,
+                                "punti_casa": 70.5,
+                                "punti_fuori": 71.5
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": 1,
+                                "gol_fuori": 2,
+                                "punti_casa": 70,
+                                "punti_fuori": 76.5
+                            }
+                        ],
+                        "2": [
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "Real Madrink",
+                                "gol_casa": 1,
+                                "gol_fuori": 0,
+                                "punti_casa": 67,
+                                "punti_fuori": 64
+                            },
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": 1,
+                                "gol_fuori": 3,
+                                "punti_casa": 68.5,
+                                "punti_fuori": 79
+                            },
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "KDA Commando",
+                                "gol_casa": 0,
+                                "gol_fuori": 1,
+                                "punti_casa": 65,
+                                "punti_fuori": 67.5
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "Raspu Team",
+                                "gol_casa": 4,
+                                "gol_fuori": 3,
+                                "punti_casa": 84,
+                                "punti_fuori": 82
+                            }
+                        ],
+                        "3": [
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": 1,
+                                "gol_fuori": 3,
+                                "punti_casa": 68.5,
+                                "punti_fuori": 80.5
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": 1,
+                                "gol_fuori": 1,
+                                "punti_casa": 70.5,
+                                "punti_fuori": 70
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "Raspu Team",
+                                "gol_casa": 3,
+                                "gol_fuori": 3,
+                                "punti_casa": 81.5,
+                                "punti_fuori": 81.5
+                            },
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "LSB",
+                                "gol_casa": 3,
+                                "gol_fuori": 1,
+                                "punti_casa": 80.5,
+                                "punti_fuori": 70
+                            }
+                        ],
+                        "4": [
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": 2,
+                                "gol_fuori": 1,
+                                "punti_casa": 72.5,
+                                "punti_fuori": 67
+                            },
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "KDA Commando",
+                                "gol_casa": 1,
+                                "gol_fuori": 2,
+                                "punti_casa": 69,
+                                "punti_fuori": 76
+                            },
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "One Pisa",
+                                "gol_casa": 2,
+                                "gol_fuori": 5,
+                                "punti_casa": 72,
+                                "punti_fuori": 91
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "Real Madrink",
+                                "gol_casa": 1,
+                                "gol_fuori": 1,
+                                "punti_casa": 71.5,
+                                "punti_fuori": 70
+                            }
+                        ],
+                        "5": [
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "Raspu Team",
+                                "gol_casa": 1,
+                                "gol_fuori": 1,
+                                "punti_casa": 66.5,
+                                "punti_fuori": 68.5
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "Real Madrink",
+                                "gol_casa": 0,
+                                "gol_fuori": 2,
+                                "punti_casa": 64,
+                                "punti_fuori": 73.5
+                            },
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "LSB",
+                                "gol_casa": 2,
+                                "gol_fuori": 2,
+                                "punti_casa": 75.5,
+                                "punti_fuori": 75.5
+                            },
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": 6,
+                                "gol_fuori": 1,
+                                "punti_casa": 96,
+                                "punti_fuori": 68.5
+                            }
+                        ],
+                        "6": [
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "One Pisa",
+                                "gol_casa": 1,
+                                "gol_fuori": 2,
+                                "punti_casa": 70,
+                                "punti_fuori": 73
+                            },
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": 3,
+                                "gol_fuori": 0,
+                                "punti_casa": 81,
+                                "punti_fuori": 65
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "LSB",
+                                "gol_casa": 3,
+                                "gol_fuori": 0,
+                                "punti_casa": 82,
+                                "punti_fuori": 58
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "KDA Commando",
+                                "gol_casa": 0,
+                                "gol_fuori": 2,
+                                "punti_casa": 65.5,
+                                "punti_fuori": 72.5
+                            }
+                        ],
+                        "7": [
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": 0,
+                                "gol_fuori": 0,
+                                "punti_casa": 65.5,
+                                "punti_fuori": 56.5
+                            },
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "Raspu Team",
+                                "gol_casa": 3,
+                                "gol_fuori": 5,
+                                "punti_casa": 83.5,
+                                "punti_fuori": 91
+                            },
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "Real Madrink",
+                                "gol_casa": 2,
+                                "gol_fuori": 3,
+                                "punti_casa": 75.5,
+                                "punti_fuori": 78
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": 0,
+                                "gol_fuori": 3,
+                                "punti_casa": 0,
+                                "punti_fuori": 78
+                            }
+                        ],
+                        "8": [
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "Real Madrink",
+                                "gol_casa": 1,
+                                "gol_fuori": 4,
+                                "punti_casa": 70,
+                                "punti_fuori": 85.5
+                            },
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": 3,
+                                "gol_fuori": 2,
+                                "punti_casa": 82.5,
+                                "punti_fuori": 72
+                            },
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": 2,
+                                "gol_fuori": 3,
+                                "punti_casa": 76.5,
+                                "punti_fuori": 78
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "KDA Commando",
+                                "gol_casa": 2,
+                                "gol_fuori": 2,
+                                "punti_casa": 73,
+                                "punti_fuori": 74.5
+                            }
+                        ],
+                        "9": [
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "One Pisa",
+                                "gol_casa": 0,
+                                "gol_fuori": 3,
+                                "punti_casa": 65.5,
+                                "punti_fuori": 78
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "Raspu Team",
+                                "gol_casa": 2,
+                                "gol_fuori": 3,
+                                "punti_casa": 76,
+                                "punti_fuori": 80
+                            },
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": 3,
+                                "gol_fuori": 1,
+                                "punti_casa": 78.5,
+                                "punti_fuori": 66
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "LSB",
+                                "gol_casa": 3,
+                                "gol_fuori": 3,
+                                "punti_casa": 81.5,
+                                "punti_fuori": 78
+                            }
+                        ],
+                        "10": [
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": 2,
+                                "gol_fuori": 2,
+                                "punti_casa": 72.5,
+                                "punti_fuori": 73.5
+                            },
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "One Pisa",
+                                "gol_casa": 1,
+                                "gol_fuori": 3,
+                                "punti_casa": 68.5,
+                                "punti_fuori": 82.5
+                            },
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "Real Madrink",
+                                "gol_casa": 3,
+                                "gol_fuori": 1,
+                                "punti_casa": 78,
+                                "punti_fuori": 69.5
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": 4,
+                                "gol_fuori": 0,
+                                "punti_casa": 86.5,
+                                "punti_fuori": 65.5
+                            }
+                        ],
+                        "11": [
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "Raspu Team",
+                                "gol_casa": 1,
+                                "gol_fuori": 1,
+                                "punti_casa": 71,
+                                "punti_fuori": 68.5
+                            },
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "KDA Commando",
+                                "gol_casa": 2,
+                                "gol_fuori": 2,
+                                "punti_casa": 74,
+                                "punti_fuori": 75.5
+                            },
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "LSB",
+                                "gol_casa": 2,
+                                "gol_fuori": 2,
+                                "punti_casa": 77,
+                                "punti_fuori": 75.5
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": 0,
+                                "gol_fuori": 1,
+                                "punti_casa": 64.5,
+                                "punti_fuori": 68.5
+                            }
+                        ],
+                        "12": [
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "KDA Commando",
+                                "gol_casa": 3,
+                                "gol_fuori": 3,
+                                "punti_casa": 82,
+                                "punti_fuori": 83.5
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": 2,
+                                "gol_fuori": 4,
+                                "punti_casa": 77,
+                                "punti_fuori": 84.5
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": 1,
+                                "gol_fuori": 3,
+                                "punti_casa": 68.5,
+                                "punti_fuori": 80
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "One Pisa",
+                                "gol_casa": 7,
+                                "gol_fuori": 1,
+                                "punti_casa": 103,
+                                "punti_fuori": 69.5
+                            }
+                        ],
+                        "13": [
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "LSB",
+                                "gol_casa": 4,
+                                "gol_fuori": 2,
+                                "punti_casa": 87,
+                                "punti_fuori": 77.5
+                            },
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": 2,
+                                "gol_fuori": 1,
+                                "punti_casa": 73,
+                                "punti_fuori": 70.5
+                            },
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "Real Madrink",
+                                "gol_casa": 2,
+                                "gol_fuori": 6,
+                                "punti_casa": 76.5,
+                                "punti_fuori": 97.5
+                            },
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": 1,
+                                "gol_fuori": 1,
+                                "punti_casa": 67.5,
+                                "punti_fuori": 67
+                            }
+                        ],
+                        "14": [
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "Raspu Team",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "KDA Commando",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "One Pisa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "15": [
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "KDA Commando",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "LSB",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "16": [
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "Real Madrink",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "Raspu Team",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "One Pisa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "17": [
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "KDA Commando",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "18": [
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "Raspu Team",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "One Pisa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "LSB",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "Real Madrink",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "19": [
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "Real Madrink",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "KDA Commando",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "20": [
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "LSB",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "One Pisa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "21": [
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "Raspu Team",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "Real Madrink",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "KDA Commando",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "22": [
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "Real Madrink",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "Raspu Team",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "One Pisa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "23": [
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "LSB",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "KDA Commando",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "24": [
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "LSB",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "Real Madrink",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "Raspu Team",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "25": [
+                            {
+                                "casa": "LSB",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "One Pisa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "Raspu Team",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "26": [
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "One Pisa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "KDA Commando",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "LSB",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "27": [
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "KDA Commando",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "Real Madrink",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "Raspu Team",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "28": [
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "One Pisa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "LSB",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "29": [
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "KDA Commando",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "Raspu Team",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "30": [
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "One Pisa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "Real Madrink",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "LSB",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "31": [
+                            {
+                                "casa": "LSB",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "KDA Commando",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "32": [
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "Real Madrink",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "LSB",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "Raspu Team",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "One Pisa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "33": [
+                            {
+                                "casa": "LSB",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "One Pisa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "KDA Commando",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "34": [
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "Raspu Team",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "LSB",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "35": [
+                            {
+                                "casa": "LSB",
+                                "fuori": "Real Madrink",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "One Pisa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "KDA Commando",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "36": [
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "One Pisa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "Real Madrink",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Raspu Team",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "LSB",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "37": [
+                            {
+                                "casa": "LSB",
+                                "fuori": "Raspu Team",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Real Madrink",
+                                "fuori": "Lecce Bombo",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "Nu Genoa",
+                                "fuori": "KDA Commando",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "One Pisa",
+                                "fuori": "VIRTUAL PONTE",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ],
+                        "38": [
+                            {
+                                "casa": "Lecce Bombo",
+                                "fuori": "Nu Genoa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "KDA Commando",
+                                "fuori": "Raspu Team",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "LSB",
+                                "fuori": "One Pisa",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            },
+                            {
+                                "casa": "VIRTUAL PONTE",
+                                "fuori": "Real Madrink",
+                                "gol_casa": null,
+                                "gol_fuori": null,
+                                "punti_casa": null,
+                                "punti_fuori": null
+                            }
+                        ]
+                    }
+                }
+            }
         }
-      }
     }
-  }
 }
