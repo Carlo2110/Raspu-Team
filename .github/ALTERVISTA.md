@@ -2,6 +2,8 @@
 
 Il workflow **Sincronizza Altervista** pubblica da `main` i file del sito elencati in `altervista.py`, il README e le immagini tracciate sotto `img/`. I file remoti vengono aggiornati singolarmente e il deploy non elimina file dal server. Aggiungi eventuali nuove pagine all'elenco prima di pubblicarle.
 
+La cartella `img/Calciomercato e scambi/` è un archivio su GitHub. I deploy la escludono e le modifiche alla sola cartella non avviano la pubblicazione. Per usare una foto in un comunicato, caricala dal pannello Admin.
+
 Pubblica comunicati e risultati dall'Admin su Altervista. I deploy preservano `comunicati.json` e `campionato.json` online. Un push che modifica solo questi archivi non avvia il deploy. Lascia i dati di prova fuori dai commit.
 
 Il primo deploy carica `campionato.json` se la cartella remota ne è priva. Da quel momento, aggiorna i risultati da **Campionato → Gestione campionato** su Altervista. Calendario, Classifica e riquadro partite della home leggono tutti da questo archivio.
