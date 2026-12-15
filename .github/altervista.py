@@ -21,6 +21,7 @@ modifica_comunicato.php nuovo_comunicato.php palmares.php
 rosa.php rosa_2026-27.php salva_comunicato.php script.js sicurezza.php style.css README.md
 """.split())
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".avif"}
+EXCLUDED_IMAGE_DIRS = ("img/comunicati/", "img/Calciomercato e scambi/")
 
 
 def deploy_files():
@@ -33,7 +34,7 @@ def deploy_files():
     for name in sorted(tracked.split("\0"), key=lambda name: (name not in dependencies, name)):
         path = Path(name)
         if name in SITE_FILES or (
-            name.startswith("img/") and not name.startswith("img/comunicati/")
+            name.startswith("img/") and not name.startswith(EXCLUDED_IMAGE_DIRS)
             and path.suffix.lower() in IMAGE_EXTENSIONS
         ):
             yield path
