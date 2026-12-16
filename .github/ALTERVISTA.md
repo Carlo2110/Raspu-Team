@@ -4,6 +4,8 @@ Il workflow **Sincronizza Altervista** pubblica da `main` i file del sito elenca
 
 La cartella `img/Calciomercato e scambi/` è un archivio su GitHub. I deploy la escludono e le modifiche alla sola cartella non avviano la pubblicazione. Per usare una foto in un comunicato, caricala dal pannello Admin.
 
+Prima di sostituire un’immagine del sito, conserva la versione precedente in `img/Archivio immagini/` con la data di sostituzione e il nome, ad esempio `2026-12-16 - Titolari.png`. Includi il backup nel commit. Il workflow ignora i push che modificano solo l’archivio ed esclude la cartella anche dai deploy manuali e completi.
+
 Pubblica comunicati, risultati e operazioni di mercato dall'Admin su Altervista. I deploy preservano `comunicati.json`, `campionato.json` e `rosa.json` online. Un push che modifica solo questi archivi non avvia il deploy.
 
 Il primo deploy carica `campionato.json` e `rosa.json` solo se assenti, controllando separatamente ciascun file. Da quel momento, aggiorna i risultati da **Campionato → Gestione campionato** e la rosa da **La squadra** su Altervista. Calendario, Classifica e riquadro partite della home leggono tutti dallo stesso archivio del campionato. L'archivio della rosa include la situazione di partenza e lo storico delle operazioni, compresa la sessione di settembre.

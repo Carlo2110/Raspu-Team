@@ -8,6 +8,7 @@ on:
       - campionato.json
       - rosa.json
       - 'img/Calciomercato e scambi/**'
+      - 'img/Archivio immagini/**'
   schedule:
     - cron: '17,47 * * * *'
   workflow_dispatch:

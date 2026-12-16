@@ -10,6 +10,7 @@ Questo è il file di riferimento per riprendere il lavoro con Codex da un altro 
 - **Comunicati.** Creazione e modifica rispettano testo, a capo e caratteri speciali. Le foto sono facoltative. La prima è la copertina, visibile anche nell’archivio e per il comunicato più recente in home. Le altre compongono la galleria. Le foto caricate dal pannello stanno in `img/comunicati/` su AlterVista. L’import su GitHub salva i riferimenti nel JSON.
 - **Anteprime di condivisione.** Le otto pagine pubbliche condivisibili espongono i tag Open Graph. I singoli comunicati usano la copertina, quando disponibile, o lo stemma. Calendario e Classifica generano i tag in base alla selezione. I tag sono stati verificati su AlterVista. La resa dentro WhatsApp resta da provare.
 - **Archivio immagini.** `img/Calciomercato e scambi/` resta in GitHub come archivio di originali. Dal merge `3658125` è escluso dal deploy. La copia dell’immagine di Moreira e Scamacca su AlterVista è stata rimossa e l’URL risponde `404`.
+- **Immagini sostituite.** Prima di cambiare una foto del sito, salva la precedente in `img/Archivio immagini/` con la data di sostituzione. Questa cartella resta su GitHub ed è esclusa da AlterVista. Sono state recuperate la foto dei titolari precedente al commit `b0f98be` e la prima versione di `stemma.jpg`, che era un PNG identico a `stemma.png`.
 
 ## Rosa e mercato · Stagione 2026/27
 

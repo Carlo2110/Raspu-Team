@@ -25,7 +25,7 @@ modifica_comunicato.php nuovo_comunicato.php palmares.php
 rosa.php rosa_2026-27.php salva_comunicato.php script.js sicurezza.php style.css README.md
 """.split())
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".avif"}
-EXCLUDED_IMAGE_DIRS = ("img/comunicati/", "img/Calciomercato e scambi/")
+EXCLUDED_IMAGE_DIRS = ("img/comunicati/", "img/Calciomercato e scambi/", "img/Archivio immagini/")
 
 
 def deploy_files():
