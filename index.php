@@ -104,7 +104,7 @@ $maiuscoloSquadra = static function (string $nome): string {
         <h2>LA ROSA TITOLARE</h2>
         <a href="rosa_2026-27.php" style="text-decoration: none; display: block;">
           <div class="squad-image-wrapper">
-            <img src="img/titolari.png" alt="11 Titolari Raspu Team" class="img-titolari">
+            <img src="img/titolari.png?v=<?= filemtime(__DIR__ . '/img/titolari.png') ?>" width="1672" height="941" alt="11 Titolari Raspu Team" class="img-titolari">
             <div class="image-overlay">L'11 Titolare per la Stagione 2026/2027</div>
           </div>
         </a>
