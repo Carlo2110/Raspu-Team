@@ -1,190 +1,181 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+header('Cache-Control: no-store');
+require_once __DIR__ . '/dati_pagina.php';
+require_once __DIR__ . '/mercato.php';
+
+function titoloMovimento(array $movimento): string
+{
+    return ($movimento['tipo'] === 'scambio' ? 'Scambio con ' : '') . $movimento['nome'];
+}
+
+function dataScambio(string $data): string
+{
+    $mesi = [1 => 'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno',
+        'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+    $giorno = (new DateTimeImmutable($data))->setTimezone(new DateTimeZone('Europe/Rome'));
+    return $giorno->format('j') . ' ' . $mesi[$giorno->format('n')] . ' ' . $giorno->format('Y');
+}
+
+function giocatoreScambio(array $giocatore): void
+{
+    ?>
+    <b><?= hMercato($giocatore['nome']) ?></b> (<?= (int) $giocatore['costo'] ?>)
+    <small><?= hMercato($giocatore['club']) ?> · <?= hMercato($giocatore['ruolo']) ?></small>
+    <?php
+}
+
+$descrizione = 'La rosa ufficiale del Raspu Team per la stagione 2026/27.';
+try {
+    $rosa = calcolaMercato(leggiMercato());
+    $storico = array_reverse($rosa['storico']);
+    $descrizione .= ' Crediti residui ' . $rosa['saldo'] . ' su 500.';
+    if ($storico) {
+        $descrizione .= ' Ultima operazione di mercato · ' . titoloMovimento($storico[0]);
+    }
+} catch (RuntimeException $errore) {
+    error_log($errore->getMessage());
+    http_response_code(503);
+    $rosa = null;
+}
+?>
 <!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rosa 2026/2027 - Raspu Team FC</title>
-  
-  <!-- FAVICON RASPU TEAM -->
+  <?php stampaAnteprimaCondivisione('Raspu Team - Rosa 2026/2027', $descrizione, 'rosa_2026-27.php'); ?>
   <link rel="icon" type="image/png" href="img/stemma.png">
   <link rel="apple-touch-icon" href="img/stemma.png">
-  
   <link rel="stylesheet" href="style.css">
-
-<!-- TAG OPEN GRAPH PER ANTEPRIMA WHATSAPP -->
-  <meta property="og:title" content="Raspu Team - Rosa 2026/2027" />
-  <meta property="og:description" content="La rosa ufficiale dei giocatori del Raspu Team per la stagione 2026/27." />
-  <meta property="og:image" content="https://rasputeam.altervista.org/img/stemma.jpg" />
-  <meta property="og:image:secure_url" content="https://rasputeam.altervista.org/img/stemma.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:url" content="https://rasputeam.altervista.org/rosa_2026-27.php" />
-  <meta property="og:type" content="website" />
-
+  <link rel="stylesheet" href="rosa.css?v=<?= filemtime(__DIR__ . '/rosa.css') ?>">
 </head>
 <body>
+  <?php include __DIR__ . '/header.php'; ?>
 
-  <?php include 'header.php'; ?>
-
-  <div class="container" style="max-width: 900px; margin: 20px auto; padding: 0 20px;">
+  <div class="container rosa-stagione">
     <main class="main-content">
       <h2>ROSA UFFICIALE - STAGIONE 2026/2027</h2>
 
-      <!-- PORTIERI -->
-      <section style="margin-top: 30px;">
-        <h3 style="color: var(--amaranto, #800020); border-bottom: 2px solid var(--oro, #d4af37); padding-bottom: 5px; display: flex; justify-content: space-between;">
-          <span>Portieri</span>
-          <span style="font-size: 0.9rem; font-weight: normal; color: #666;">Costo</span>
-        </h3>
-        <ul style="list-style: none; padding: 0; margin-top: 10px;">
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Svilar <small style="color: #666;">(Roma)</small></span> <strong>50</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>De Marzi <small style="color: #666;">(Roma)</small></span> <strong>1</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Gollini <small style="color: #666;">(Roma)</small></span> <strong>1</strong>
-          </li>
-        </ul>
-      </section>
+      <?php if ($rosa === null): ?>
+        <p>La rosa è temporaneamente indisponibile. Riprova tra poco.</p>
+      <?php else: ?>
+        <?php foreach (['P' => 'Portieri', 'D' => 'Difensori', 'C' => 'Centrocampisti', 'A' => 'Attaccanti'] as $ruolo => $reparto): ?>
+          <section class="rosa-reparto">
+            <h3><?= $reparto ?><?php if ($ruolo === 'P'): ?><span>Costo</span><?php endif; ?></h3>
+            <ul>
+              <?php foreach ($rosa['giocatori'] as $giocatore): ?>
+                <?php if ($giocatore['ruolo'] !== $ruolo) continue; ?>
+                <li>
+                  <span><?= hMercato($giocatore['nome']) ?> <small>(<?= hMercato($giocatore['club']) ?>)</small></span>
+                  <strong><?= (int) $giocatore['costo'] ?></strong>
+                </li>
+              <?php endforeach; ?>
+            </ul>
+          </section>
+        <?php endforeach; ?>
 
-      <!-- DIFENSORI -->
-      <section style="margin-top: 30px;">
-        <h3 style="color: var(--amaranto, #800020); border-bottom: 2px solid var(--oro, #d4af37); padding-bottom: 5px;">Difensori</h3>
-        <ul style="list-style: none; padding: 0; margin-top: 10px;">
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Bisseck <small style="color: #666;">(Inter)</small></span> <strong>6</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Gila <small style="color: #666;">(Milan)</small></span> <strong>21</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Hermoso <small style="color: #666;">(Roma)</small></span> <strong>19</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Stones <small style="color: #666;">(Inter)</small></span> <strong>20</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Valeri <small style="color: #666;">(Parma)</small></span> <strong>1</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Mangas <small style="color: #666;">(Monza)</small></span> <strong>2</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Lulli <small style="color: #666;">(Roma)</small></span> <strong>2</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Ghilardi <small style="color: #666;">(Roma)</small></span> <strong>1</strong>
-          </li>
-        </ul>
-      </section>
+        <div class="rosa-saldo">Crediti residui attuali <strong><?= (int) $rosa['saldo'] ?> / 500</strong></div>
 
-      <!-- CENTROCAMPISTI -->
-      <section style="margin-top: 30px;">
-        <h3 style="color: var(--amaranto, #800020); border-bottom: 2px solid var(--oro, #d4af37); padding-bottom: 5px;">Centrocampisti</h3>
-        <ul style="list-style: none; padding: 0; margin-top: 10px;">
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Mora <small style="color: #666;">(Roma)</small></span> <strong>20</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Barella <small style="color: #666;">(Inter)</small></span> <strong>20</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Gonzalez N. <small style="color: #666;">(Juventus)</small></span> <strong>18</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Modric <small style="color: #666;">(Milan)</small></span> <strong>19</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Perrone <small style="color: #666;">(Como)</small></span> <strong>6</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Baldanzi <small style="color: #666;">(Genoa)</small></span> <strong>5</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Sucic P. <small style="color: #666;">(Inter)</small></span> <strong>9</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Pellegrini Lo. <small style="color: #666;">(Roma)</small></span> <strong>1</strong>
-          </li>
-        </ul>
-      </section>
+        <?php if ($storico): ?>
+          <h2 class="rosa-storico">MOVIMENTI DI MERCATO</h2>
+        <?php endif; ?>
+        <?php foreach ($storico as $movimento): ?>
+          <?php $asta = $movimento['tipo'] === 'asta'; ?>
+          <section class="rosa-movimento" id="mercato-<?= hMercato($movimento['id']) ?>">
+            <h3>
+              <?= hMercato(titoloMovimento($movimento)) ?>
+              <?php if ($asta): ?>
+                <small>Mercato</small>
+              <?php else: ?>
+                <time datetime="<?= hMercato($movimento['data']) ?>"><?= dataScambio($movimento['data']) ?></time>
+              <?php endif; ?>
+            </h3>
+            <?php if ($asta): ?>
+              <ul>
+                <li>
+                  <span>💰 <b>Crediti aggiuntivi</b></span>
+                  <span class="<?= $movimento['bonus'] ? 'rosa-entrata' : 'rosa-zero' ?>">+<?= (int) $movimento['bonus'] ?> cr</span>
+                </li>
+                <?php foreach ($movimento['uscite'] as $g): ?>
+                  <li>
+                    <span>🔴 Svincolato: <b><?= hMercato($g['nome']) ?><?= $g['stella'] ? '*' : '' ?></b>
+                      <small>(<?= hMercato($g['club']) ?>)</small> (<?= (int) $g['costo'] ?>)</span>
+                    <span class="rosa-entrata">+<?= (int) $g['rimborso'] ?> cr</span>
+                  </li>
+                <?php endforeach; ?>
+                <?php foreach ($movimento['entrate'] as $g): ?>
+                  <li>
+                    <span>🟢 Acquistato: <b><?= hMercato($g['nome']) ?></b>
+                      <small>(<?= hMercato($g['club']) ?>)</small></span>
+                    <span class="rosa-uscita">-<?= (int) $g['costo'] ?> cr</span>
+                  </li>
+                <?php endforeach; ?>
+              </ul>
+            <?php else: ?>
+              <table class="rosa-scambio">
+                <thead>
+                  <tr>
+                    <th scope="col">Raspu Team</th>
+                    <th scope="col" aria-label="Scambio">⇄</th>
+                    <th scope="col"><?= hMercato($movimento['nome']) ?></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($movimento['uscite'] as $i => $ceduto): ?>
+                    <tr>
+                      <td><?php giocatoreScambio($ceduto); ?></td>
+                      <td>
+                        <svg viewBox="0 0 40 30" role="img" aria-label="ceduto dal Raspu Team in cambio di">
+                          <path stroke="#b53a32" d="M3 8H36M30 2L36 8L30 14"/>
+                          <path stroke="#20804a" d="M37 22H4M10 16L4 22L10 28"/>
+                        </svg>
+                      </td>
+                      <td><?php giocatoreScambio($movimento['entrate'][$i]); ?></td>
+                    </tr>
+                  <?php endforeach; ?>
+                  <?php foreach (['ceduti', 'ricevuti'] as $direzione): ?>
+                    <?php
+                    $numero = (int) $movimento[$direzione];
+                    if (!$numero) continue;
+                    $crediti = $numero . ($numero === 1 ? ' credito' : ' crediti');
+                    $ricevuti = $direzione === 'ricevuti';
+                    ?>
+                    <tr class="<?= $ricevuti ? 'rosa-entrata' : 'rosa-uscita' ?>">
+                      <td><?= $ricevuti ? '—' : $crediti ?></td>
+                      <td>
+                        <svg viewBox="0 0 40 16" role="img" aria-label="Crediti <?= $direzione ?> dal Raspu Team">
+                          <path stroke="currentColor" d="<?= $ricevuti ? 'M37 8H4M10 2L4 8L10 14' : 'M3 8H36M30 2L36 8L30 14' ?>"/>
+                        </svg>
+                      </td>
+                      <td><?= $ricevuti ? $crediti : '—' ?></td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            <?php endif; ?>
 
-      <!-- ATTACCANTI -->
-      <section style="margin-top: 30px;">
-        <h3 style="color: var(--amaranto, #800020); border-bottom: 2px solid var(--oro, #d4af37); padding-bottom: 5px;">Attaccanti</h3>
-        <ul style="list-style: none; padding: 0; margin-top: 10px;">
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Ramos G. <small style="color: #666;">(Milan)</small></span> <strong>116</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Douvikas <small style="color: #666;">(Como)</small></span> <strong>57</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Berardi <small style="color: #666;">(Sassuolo)</small></span> <strong>30</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Dybala <small style="color: #666;">(Roma)</small></span> <strong>40</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Raimondo <small style="color: #666;">(Frosinone)</small></span> <strong>6</strong>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eee;">
-            <span>Gnonto <small style="color: #666;">(Fiorentina)</small></span> <strong>1</strong>
-          </li>
-        </ul>
-      </section>
-
-      <!-- SESSIONE DI RIPARAZIONE (IN FONDO) -->
-      <section style="margin-top: 40px; margin-bottom: 40px; background: #fdfbf7; border: 1px solid #e6dbcb; padding: 15px 20px; border-radius: 6px;">
-        <h3 style="color: var(--amaranto, #800020); border-bottom: 2px solid var(--oro, #d4af37); padding-bottom: 5px; display: flex; justify-content: space-between; align-items: center; margin-top: 0;">
-          <span>Sessione di Riparazione (Settembre)</span>
-          <span style="font-size: 0.85rem; font-weight: normal; color: #666;">Mercato</span>
-        </h3>
-        <p style="font-size: 0.9rem; color: #555; margin-bottom: 10px;">Movimenti effettuati e bilancio crediti:</p>
-        <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.92rem;">
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee;">
-            <span>🔴 <strong>Svincolato:</strong> Norton-Cuffy* <small style="color: #666;">(Genoa)</small> (5)</span>
-            <span style="color: #27ae60; font-weight: bold;">+5 cr</span>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee;">
-            <span>🔴 <strong>Svincolato:</strong> Casadei <small style="color: #666;">(Torino)</small> (15)</span>
-            <span style="color: #27ae60; font-weight: bold;">+7 cr</span>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee;">
-            <span>🔴 <strong>Svincolato:</strong> Cutrone <small style="color: #666;">(Monza)</small> (1)</span>
-            <span style="color: #27ae60; font-weight: bold;">+1 cr</span>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee;">
-            <span>🟢 <strong>Acquistato:</strong> Lulli <small style="color: #666;">(Roma)</small></span>
-            <span style="color: #c0392b; font-weight: bold;">-2 cr</span>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee;">
-            <span>🟢 <strong>Acquistato:</strong> Gonzalez N. <small style="color: #666;">(Juventus)</small></span>
-            <span style="color: #c0392b; font-weight: bold;">-18 cr</span>
-          </li>
-          <li style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0;">
-            <span>🟢 <strong>Acquistato:</strong> Gnonto <small style="color: #666;">(Fiorentina)</small></span>
-            <span style="color: #c0392b; font-weight: bold;">-1 cr</span>
-          </li>
-        </ul>
-
-        <!-- CREDITI RESIDUI -->
-        <div style="margin-top: 15px; background: #fff; border: 1px solid #e6dbcb; padding: 10px 15px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-weight: bold; color: var(--amaranto, #800020); font-size: 0.95rem;">Crediti Residui Finali</span>
-          <span style="font-weight: bold; font-size: 1.1rem; color: #333;">20 / 500</span>
-        </div>
-
-        <div style="margin-top: 10px; border-top: 1px dashed #dcd6cd; padding-top: 8px; color: #777; font-size: 0.8rem;">
-          <p style="margin: 0 0 3px 0;">Il numero tra parentesi indica il prezzo d'acquisto originale del calciatore svincolato.</p>
-          <p style="margin: 0;">* Partito / Ceduto all'estero o fuori Serie A.</p>
-        </div>
-      </section>
-
+            <?php if ($asta): ?>
+              <div class="rosa-note">
+                <p>Il numero tra parentesi indica il prezzo d'acquisto originale del calciatore svincolato.</p>
+                <p>* Partito / Ceduto all'estero o fuori Serie A.</p>
+              </div>
+            <?php endif; ?>
+            <?php if (isset($_SESSION['user'])): ?>
+              <div class="rosa-azioni">
+                <a href="admin_mercato.php?modifica=<?= rawurlencode($movimento['id']) ?>">Modifica</a>
+                <a href="admin_mercato.php?annulla=<?= rawurlencode($movimento['id']) ?>">Annulla operazione</a>
+              </div>
+            <?php endif; ?>
+          </section>
+        <?php endforeach; ?>
+      <?php endif; ?>
     </main>
   </div>
 
+  <?php include __DIR__ . '/rosa-menu.php'; ?>
 </body>
 </html>

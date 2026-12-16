@@ -10,8 +10,12 @@ from uuid import uuid4
 
 
 ARCHIVIO_CAMPIONATO = "campionato.json"
-CONTENT_FILES = ("comunicati.json", ARCHIVIO_CAMPIONATO)
+ARCHIVIO_ROSA = "rosa.json"
+INITIAL_ARCHIVES = (ARCHIVIO_CAMPIONATO, ARCHIVIO_ROSA)
+CONTENT_FILES = ("comunicati.json", *INITIAL_ARCHIVES)
 SITE_FILES = frozenset("""
+archivi.php mercato.php mercato_form.php admin_mercato.php mercato.js mercato.css
+rosa.css rosa-menu.js rosa-menu.php
 admin.php comunicato.php comunicazioni.php dati_pagina.php elimina_comunicato.php
 admin_campionato.php calendario.php calendario.js classifica.php pagina_campionato.php
 campionato_dati.php campionato_excel.php campionato.css
@@ -27,6 +31,8 @@ EXCLUDED_IMAGE_DIRS = ("img/comunicati/", "img/Calciomercato e scambi/")
 def deploy_files():
     tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8")
     dependencies = {
+        "archivi.php", "mercato.php", "mercato_form.php", "mercato.js", "mercato.css",
+        "rosa.css", "rosa-menu.js", "rosa-menu.php",
         "sicurezza.php", "dati_pagina.php", "immagini_comunicato.php", "script.js",
         "immagini-comunicato.js", "immagini-comunicato.css", "campionato_dati.php",
         "campionato_excel.php", "pagina_campionato.php", "campionato.css", "calendario.js",
@@ -40,9 +46,9 @@ def deploy_files():
             yield path
 
 
-def deploy(ftp, initial_archive):
+def deploy(ftp, initial_archives):
     directories = set()
-    archives = (Path(ARCHIVIO_CAMPIONATO),) if initial_archive is not None else ()
+    archives = [Path(name) for name in initial_archives]
     for path in (*archives, *deploy_files()):
         remote = path.as_posix()
         for directory in reversed(list(path.parents)[:-1]):
@@ -56,9 +62,9 @@ def deploy(ftp, initial_archive):
                 directories.add(folder)
         temporary = path.with_name(f".upload-{uuid4().hex}{path.suffix}").as_posix()
         try:
-            with (io.BytesIO(initial_archive) if remote == ARCHIVIO_CAMPIONATO else path.open("rb")) as source:
+            with (io.BytesIO(initial_archives[remote]) if remote in initial_archives else path.open("rb")) as source:
                 ftp.storbinary(f"STOR {temporary}", source)
-            if remote == ARCHIVIO_CAMPIONATO:
+            if remote in initial_archives:
                 _, online = read_content(ftp, remote)
                 if online is not None:
                     ftp.delete(temporary)
@@ -76,6 +82,17 @@ def deploy(ftp, initial_archive):
 
 def parse_content(name, data):
     entries = json.loads(data)
+    if name == ARCHIVIO_ROSA:
+        if isinstance(entries, dict):
+            initial = entries.get("iniziale")
+            if (isinstance(entries.get("stagione"), str)
+                    and isinstance(initial, dict)
+                    and isinstance(initial.get("saldo"), int)
+                    and isinstance(initial.get("giocatori"), list)
+                    and len(initial["giocatori"]) == 25
+                    and isinstance(entries.get("operazioni"), list)):
+                return entries
+        raise ValueError(f"Formato inatteso: {name}")
     if name == ARCHIVIO_CAMPIONATO:
         if isinstance(entries, dict):
             seasons = entries.get("stagioni")
@@ -95,7 +112,7 @@ def read_content(ftp, name):
     try:
         ftp.retrbinary(f"RETR {name}", received.write)
     except ftplib.error_perm as error:
-        if name != ARCHIVIO_CAMPIONATO or not str(error).startswith("550"):
+        if name not in INITIAL_ARCHIVES or not str(error).startswith("550"):
             raise
         if any(Path(item).name == name for item in ftp.nlst()):
             raise
@@ -119,11 +136,12 @@ def main():
         ftp.cwd(os.environ["ALTERVISTA_PATH"])
         ftp.site_root = ftp.pwd()
         if operation in ("deploy", "deploy-full"):
-            initial_archive = None
-            if read_content(ftp, ARCHIVIO_CAMPIONATO)[0] is None:
-                initial_archive = Path(ARCHIVIO_CAMPIONATO).read_bytes()
-                parse_content(ARCHIVIO_CAMPIONATO, initial_archive)
-            deploy(ftp, initial_archive)
+            initial_archives = {}
+            for name in INITIAL_ARCHIVES:
+                if read_content(ftp, name)[0] is None:
+                    initial_archives[name] = Path(name).read_bytes()
+                    parse_content(name, initial_archives[name])
+            deploy(ftp, initial_archives)
             return
 
         contents = {name: read_content(ftp, name) for name in CONTENT_FILES}
@@ -137,10 +155,10 @@ def main():
                     path.write_bytes(data)
                     print(f"Importato: {name}")
         else:
-            if contents[ARCHIVIO_CAMPIONATO][0] is None:
-                print("Connessione FTPS riuscita. L’archivio del campionato verrà caricato al primo deploy.")
-            else:
-                print("Connessione FTPS e lettura dei JSON riuscite.")
+            print("Connessione FTPS e lettura dei JSON presenti riuscite.")
+            for name in INITIAL_ARCHIVES:
+                if contents[name][0] is None:
+                    print(f"{name} verrà caricato al primo deploy.")
 
 
 if __name__ == "__main__":

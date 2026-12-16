@@ -1,0 +1,229 @@
+{
+    "stagione": "2026/27",
+    "iniziale": {
+        "saldo": 28,
+        "giocatori": [
+            {
+                "id": "inizio-1",
+                "nome": "Svilar",
+                "club": "Roma",
+                "ruolo": "P",
+                "costo": 50
+            },
+            {
+                "id": "inizio-2",
+                "nome": "De Marzi",
+                "club": "Roma",
+                "ruolo": "P",
+                "costo": 1
+            },
+            {
+                "id": "inizio-3",
+                "nome": "Gollini",
+                "club": "Roma",
+                "ruolo": "P",
+                "costo": 1
+            },
+            {
+                "id": "inizio-4",
+                "nome": "Bisseck",
+                "club": "Inter",
+                "ruolo": "D",
+                "costo": 6
+            },
+            {
+                "id": "inizio-5",
+                "nome": "Gila",
+                "club": "Milan",
+                "ruolo": "D",
+                "costo": 21
+            },
+            {
+                "id": "inizio-6",
+                "nome": "Hermoso",
+                "club": "Roma",
+                "ruolo": "D",
+                "costo": 19
+            },
+            {
+                "id": "inizio-7",
+                "nome": "Stones",
+                "club": "Inter",
+                "ruolo": "D",
+                "costo": 20
+            },
+            {
+                "id": "inizio-8",
+                "nome": "Valeri",
+                "club": "Parma",
+                "ruolo": "D",
+                "costo": 1
+            },
+            {
+                "id": "inizio-9",
+                "nome": "Mangas",
+                "club": "Monza",
+                "ruolo": "D",
+                "costo": 2
+            },
+            {
+                "id": "inizio-10",
+                "nome": "Norton-Cuffy",
+                "club": "Genoa",
+                "ruolo": "D",
+                "costo": 5
+            },
+            {
+                "id": "inizio-11",
+                "nome": "Ghilardi",
+                "club": "Roma",
+                "ruolo": "D",
+                "costo": 1
+            },
+            {
+                "id": "inizio-12",
+                "nome": "Mora",
+                "club": "Roma",
+                "ruolo": "C",
+                "costo": 20
+            },
+            {
+                "id": "inizio-13",
+                "nome": "Barella",
+                "club": "Inter",
+                "ruolo": "C",
+                "costo": 20
+            },
+            {
+                "id": "inizio-14",
+                "nome": "Casadei",
+                "club": "Torino",
+                "ruolo": "C",
+                "costo": 15
+            },
+            {
+                "id": "inizio-15",
+                "nome": "Modric",
+                "club": "Milan",
+                "ruolo": "C",
+                "costo": 19
+            },
+            {
+                "id": "inizio-16",
+                "nome": "Perrone",
+                "club": "Como",
+                "ruolo": "C",
+                "costo": 6
+            },
+            {
+                "id": "inizio-17",
+                "nome": "Baldanzi",
+                "club": "Genoa",
+                "ruolo": "C",
+                "costo": 5
+            },
+            {
+                "id": "inizio-18",
+                "nome": "Sucic P.",
+                "club": "Inter",
+                "ruolo": "C",
+                "costo": 9
+            },
+            {
+                "id": "inizio-19",
+                "nome": "Pellegrini Lo.",
+                "club": "Roma",
+                "ruolo": "C",
+                "costo": 1
+            },
+            {
+                "id": "inizio-20",
+                "nome": "Ramos G.",
+                "club": "Milan",
+                "ruolo": "A",
+                "costo": 116
+            },
+            {
+                "id": "inizio-21",
+                "nome": "Douvikas",
+                "club": "Como",
+                "ruolo": "A",
+                "costo": 57
+            },
+            {
+                "id": "inizio-22",
+                "nome": "Berardi",
+                "club": "Sassuolo",
+                "ruolo": "A",
+                "costo": 30
+            },
+            {
+                "id": "inizio-23",
+                "nome": "Dybala",
+                "club": "Roma",
+                "ruolo": "A",
+                "costo": 40
+            },
+            {
+                "id": "inizio-24",
+                "nome": "Raimondo",
+                "club": "Frosinone",
+                "ruolo": "A",
+                "costo": 6
+            },
+            {
+                "id": "inizio-25",
+                "nome": "Cutrone",
+                "club": "Monza",
+                "ruolo": "A",
+                "costo": 1
+            }
+        ]
+    },
+    "operazioni": [
+        {
+            "id": "settembre",
+            "data": "2026-09",
+            "tipo": "asta",
+            "nome": "Sessione di Riparazione (Settembre)",
+            "bonus": 0,
+            "uscite": [
+                {
+                    "id": "inizio-10",
+                    "stella": true
+                },
+                {
+                    "id": "inizio-14",
+                    "stella": false
+                },
+                {
+                    "id": "inizio-25",
+                    "stella": false
+                }
+            ],
+            "entrate": [
+                {
+                    "id": "settembre-1",
+                    "nome": "Lulli",
+                    "club": "Roma",
+                    "ruolo": "D",
+                    "costo": 2
+                },
+                {
+                    "id": "settembre-2",
+                    "nome": "Gonzalez N.",
+                    "club": "Juventus",
+                    "ruolo": "C",
+                    "costo": 18
+                },
+                {
+                    "id": "settembre-3",
+                    "nome": "Gnonto",
+                    "club": "Fiorentina",
+                    "ruolo": "A",
+                    "costo": 1
+                }
+            ]
+        }
+    ]
+}

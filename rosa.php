@@ -1,3 +1,10 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+header('Cache-Control: no-store');
+require_once __DIR__ . '/dati_pagina.php';
+?>
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -10,17 +17,12 @@
   <link rel="apple-touch-icon" href="img/stemma.png">
   
   <link rel="stylesheet" href="style.css">
-
-<!-- TAG OPEN GRAPH PER ANTEPRIMA WHATSAPP -->
-  <meta property="og:title" content="Raspu Team - La Squadra" />
-  <meta property="og:description" content="La sezione ufficiale del Raspu Team: scopri la squadra, i ruoli e la rosa dei giocatori di ogni stagione." />
-  <meta property="og:image" content="https://rasputeam.altervista.org/img/stemma.jpg" />
-  <meta property="og:image:secure_url" content="https://rasputeam.altervista.org/img/stemma.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:url" content="https://rasputeam.altervista.org/rosa.php" />
-  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="rosa.css?v=<?= filemtime(__DIR__ . '/rosa.css') ?>">
+  <?php stampaAnteprimaCondivisione(
+      'Raspu Team - La Squadra',
+      'Le rose ufficiali del Raspu Team, i prezzi di acquisto e lo storico delle aste e degli scambi per stagione.',
+      'rosa.php'
+  ); ?>
 
 </head>
 <body>
@@ -56,5 +58,6 @@
     </div>
   </div>
 
+  <?php include __DIR__ . '/rosa-menu.php'; ?>
 </body>
 </html>

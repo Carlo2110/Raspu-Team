@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/archivi.php';
 
 const LIMITE_IMMAGINI_COMUNICATO = 8;
 const LIMITE_BYTE_IMMAGINE = 5 * 1024 * 1024;
@@ -86,15 +87,16 @@ function caricaImmaginiComunicato(array $esistenti, array &$caricate): array
 
 function aggiornaArchivioComunicati(callable $aggiorna): void
 {
-    $path = __DIR__ . '/comunicati.json';
-    $lock = fopen(__DIR__ . '/.comunicati.lock', 'c');
+    $path = archivioSito('comunicati.json', true);
+    $lock = fopen(dirname($path) . '/.comunicati.lock', 'c');
     $caricate = [];
     $temporaneo = false;
     try {
         if (!$lock || !flock($lock, LOCK_EX)) {
             throw new RuntimeException('Archivio non disponibile.');
         }
-        $json = file_get_contents($path);
+        $originale = archivioSito('comunicati.json');
+        $json = file_get_contents($originale);
         $comunicati = $json === false ? null : json_decode($json, true);
         if (!is_array($comunicati)) {
             throw new RuntimeException('Archivio non leggibile.');
@@ -103,9 +105,9 @@ function aggiornaArchivioComunicati(callable $aggiorna): void
         $aggiorna($comunicati, $caricate);
         $immaginiRimosse = array_diff_key($immaginiPrima, immaginiInArchivioComunicati($comunicati));
         $json = json_encode($comunicati, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
-        $temporaneo = tempnam(__DIR__, '.comunicati-');
+        $temporaneo = tempnam(dirname($path), '.comunicati-');
         if ($temporaneo === false || file_put_contents($temporaneo, $json) !== strlen($json)
-            || !chmod($temporaneo, fileperms($path) & 0777) || !rename($temporaneo, $path)) {
+            || !chmod($temporaneo, fileperms($originale) & 0777) || !rename($temporaneo, $path)) {
             throw new RuntimeException('Impossibile salvare il comunicato.');
         }
         foreach (array_keys($immaginiRimosse) as $nome) {

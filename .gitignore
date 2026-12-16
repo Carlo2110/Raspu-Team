@@ -1,4 +1,7 @@
 /connessione.php
+/.dati-locali/
+/.rosa.lock
+/.rosa-*
 /img/comunicati/
 /.comunicati.lock
 /.comunicati-*

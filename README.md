@@ -18,7 +18,7 @@ Il progetto è una web application leggera e veloce, sviluppata artigianalmente 
 
 * **Comunicazioni Ufficiali:** Una sezione dedicata ai comunicati della presidenza, con gestione protetta per la pubblicazione, la modifica e l'aggiornamento dei bollettini societari.
 * **Match & Calendario:** Un widget dinamico integrato in homepage che monitora lo stato della stagione, tenendo traccia dell'avversario di turno e degli esiti dei match.
-* **Bacheca & Rosa:** L'archivio dei trofei conquistati (tra cui la Coppa Italia) e la presentazione ufficiale della rosa e dell'undici titolare della stagione.
+* **Bacheca e rosa** — Trofei, rosa della stagione, crediti e storico di aste e scambi.
 
 ---
 *Dalla fondazione alla, un giorno, conquista della lega.*
@@ -37,4 +37,18 @@ Lo script usa PHP di Laragon, oppure PHP disponibile nel PATH, con l'estensione 
 
 Apri [Admin locale](http://127.0.0.1:8767/admin.php) e accedi con `admin-locale` e la password mostrata al primo avvio. Per scegliere una password, esegui `.\AVVIO_LOCALE.cmd -ScegliPassword`. Per generarne una nuova, usa `-ResetPassword`. Il database di prova resta in `%LOCALAPPDATA%\Raspu-Team`. Premi Ctrl+C per fermare il server.
 
-`connessione.php` è ignorato da Git. Altervista usa la propria copia sul server. Le azioni sui comunicati e sulle partite scrivono nei JSON del checkout locale. Controlla quei file prima di fare commit, oppure usa un checkout di prova per le operazioni di scrittura.
+`connessione.php` è ignorato da Git. AlterVista usa la propria copia sul server. Il primo salvataggio locale di rosa, campionato o comunicati crea una copia del relativo archivio in `.dati-locali/`. Git ignora queste copie e le foto di prova in `img/comunicati/`.
+
+Un pull aggiorna i dati ufficiali. Se esiste già una copia di prova, il sito locale continua a usare quella. Per rivedere la versione ufficiale, ferma il server e rinomina solo la copia interessata, per esempio da `.dati-locali/rosa.json` a `.dati-locali/rosa-prova.json`. Vedi anche [Sincronizzazione con AlterVista](.github/ALTERVISTA.md).
+
+## Rosa e mercato
+
+Accedi come amministratore e apri il **+** in **La squadra** o nella rosa della stagione.
+
+* **Modifica rosa** consente di correggere nome, squadra di Serie A, prezzo e saldo. Il prezzo non modifica il saldo. Puoi annullare una correzione in fondo alla pagina. Le correzioni manuali restano fuori dallo storico pubblico.
+* **Nuova asta di riparazione** parte dall’ultimo saldo. Inserisci il nome della sessione e gli eventuali crediti aggiuntivi. Seleziona gli svincoli e indica chi è uscito dalla Serie A. Per gli altri giocatori recuperi metà del prezzo arrotondata per difetto, con un minimo di 1 credito. Aggiungi gli acquisti nella stessa pagina.
+* **Nuovo scambio** associa a ogni giocatore ceduto un nuovo giocatore dello stesso ruolo. Inserisci il prezzo originale del giocatore ricevuto. Solo l’eventuale conguaglio cambia il saldo. La data viene assegnata alla conferma.
+
+Controlla l’anteprima e conferma per salvare. Nella rosa della stagione puoi modificare o annullare ogni asta o scambio. Se un’operazione successiva diventa impossibile, correggila prima di riprovare. La rosa deve sempre contenere 3 portieri, 8 difensori, 8 centrocampisti e 6 attaccanti.
+
+Per eseguire le prove automatiche senza toccare la rosa salvata, usa `php tools/test-mercato.php` dal terminale di Laragon nella cartella del progetto.

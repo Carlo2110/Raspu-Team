@@ -1,8 +1,9 @@
 <?php
+require_once __DIR__ . '/archivi.php';
 
 function caricaArchivioCampionato(): array
 {
-    $file = __DIR__ . '/campionato.json';
+    $file = archivioSito('campionato.json');
     if (!is_file($file)) {
         return [];
     }
@@ -14,8 +15,8 @@ function caricaArchivioCampionato(): array
 
 function salvaArchivioCampionato(callable $aggiorna): void
 {
-    $file = __DIR__ . '/campionato.json';
-    $lock = fopen(__DIR__ . '/.campionato.lock', 'c');
+    $file = archivioSito('campionato.json', true);
+    $lock = fopen(dirname($file) . '/.campionato.lock', 'c');
     if ($lock === false) {
         throw new RuntimeException('Archivio del campionato non disponibile.');
     }
@@ -30,9 +31,10 @@ function salvaArchivioCampionato(callable $aggiorna): void
         }
         $aggiorna($archivio);
         $json = json_encode($archivio, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
-        $temporaneo = tempnam(__DIR__, '.campionato-');
+        $temporaneo = tempnam(dirname($file), '.campionato-');
         if ($temporaneo === false || file_put_contents($temporaneo, $json) !== strlen($json)
-            || !chmod($temporaneo, fileperms($file) & 0777) || !rename($temporaneo, $file)) {
+            || !chmod($temporaneo, fileperms(archivioSito('campionato.json')) & 0777)
+            || !rename($temporaneo, $file)) {
             throw new RuntimeException('Impossibile salvare il campionato.');
         }
     } finally {

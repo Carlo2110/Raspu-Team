@@ -20,7 +20,7 @@ if (!is_string($idDaModificare)) {
     exit;
 }
 
-$jsonPath = __DIR__ . '/comunicati.json';
+$jsonPath = archivioSito('comunicati.json');
 $titoloAttuale = '';
 $estrattoAttuale = '';
 $testoGrezzoAttuale = '';

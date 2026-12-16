@@ -1,8 +1,9 @@
 <?php
+require_once __DIR__ . '/archivi.php';
 
 function leggiDatiPagina(string $file): array
 {
-    $percorso = __DIR__ . '/' . $file;
+    $percorso = archivioSito($file);
     if (!is_file($percorso)) {
         return [];
     }
