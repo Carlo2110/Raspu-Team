@@ -521,34 +521,34 @@
                             {
                                 "casa": "KDA Commando",
                                 "fuori": "Real Madrink",
-                                "gol_casa": null,
-                                "gol_fuori": null,
-                                "punti_casa": null,
-                                "punti_fuori": null
+                                "gol_casa": 2,
+                                "gol_fuori": 4,
+                                "punti_casa": 73.5,
+                                "punti_fuori": 84
                             },
                             {
                                 "casa": "Lecce Bombo",
                                 "fuori": "Raspu Team",
-                                "gol_casa": null,
-                                "gol_fuori": null,
-                                "punti_casa": null,
-                                "punti_fuori": null
+                                "gol_casa": 4,
+                                "gol_fuori": 1,
+                                "punti_casa": 87,
+                                "punti_fuori": 66.5
                             },
                             {
                                 "casa": "LSB",
                                 "fuori": "One Pisa",
-                                "gol_casa": null,
-                                "gol_fuori": null,
-                                "punti_casa": null,
-                                "punti_fuori": null
+                                "gol_casa": 3,
+                                "gol_fuori": 2,
+                                "punti_casa": 78.5,
+                                "punti_fuori": 73
                             },
                             {
                                 "casa": "VIRTUAL PONTE",
                                 "fuori": "Nu Genoa",
-                                "gol_casa": null,
-                                "gol_fuori": null,
-                                "punti_casa": null,
-                                "punti_fuori": null
+                                "gol_casa": 1,
+                                "gol_fuori": 2,
+                                "punti_casa": 69.5,
+                                "punti_fuori": 74
                             }
                         ],
                         "17": [
